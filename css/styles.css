@@ -679,10 +679,9 @@ a.card-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px;
 }
 .about-photo-frame img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  display: block;
   object-fit: cover;
-  min-height: 22rem;
-  max-height: 32rem;
 }
 .about-photo figcaption {
   font-size: 0.8rem;
