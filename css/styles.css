@@ -578,8 +578,31 @@ a.card-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px;
   border-top: 1px solid var(--line);
 }
 .service-group-head { max-width: 46rem; margin-bottom: 1.5rem; }
-.service-group-head .section-title { margin-bottom: 0.65rem; font-size: clamp(1.55rem, 2.6vw, 2.1rem); }
+.service-group-head .section-title { margin-bottom: 0; font-size: clamp(1.55rem, 2.6vw, 2.1rem); }
 .service-group-head .lede { margin: 0; }
+.step-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.7rem;
+  margin: 0 0 0.65rem;
+}
+.step-heading .step-num {
+  margin: 0;
+  flex: 0 0 auto;
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  text-transform: none;
+}
+.step-heading h2,
+.step-heading h3 {
+  margin: 0;
+  min-width: 0;
+}
 
 .category-grid {
   display: grid;
@@ -1315,9 +1338,42 @@ section p svg {
 
 /* ---------- Funding guide ---------- */
 .funding-intro { max-width: 48rem; }
-.funding-intro .section-title { margin-bottom: 1.1rem; }
+.funding-intro .section-title { margin-bottom: 0.55rem; }
 .funding-intro p { margin: 0 0 1rem; color: var(--text-muted); }
 .funding-intro p:last-child { margin-bottom: 0; }
+.funding-updated {
+  margin: 0 0 1.15rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.metro-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+  margin-top: 0.25rem;
+}
+.metro-item {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1.15rem 1.2rem 1.2rem;
+}
+.metro-status {
+  margin: 0 0 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--eyebrow-on-light);
+  line-height: 1.35;
+}
+.metro-item h3 {
+  font-size: 1.08rem;
+  margin: 0 0 0.45rem;
+  color: var(--title-on-light);
+}
+.metro-item p { margin: 0; font-size: 0.95rem; color: var(--text-muted); }
+.metro-close { margin: 1.35rem 0 0; max-width: 46rem; color: var(--text-muted); }
 .disclaimer {
   background: var(--beige);
   border-left: 2px solid var(--gold);
@@ -1448,15 +1504,16 @@ section p svg {
   border-radius: 0.85rem;
   padding: 1.1rem 1.2rem;
 }
+.ready-step .step-heading { margin: 0 0 0.4rem; }
 .ready-step .step-num {
-  color: var(--eyebrow-on-light);
-  font-size: 0.72rem;
+  color: var(--gold);
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin: 0 0 0.4rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  margin: 0;
 }
-.ready-step h3 { font-size: 1.05rem; margin: 0 0 0.4rem; }
+.ready-step h3 { font-size: 1.05rem; margin: 0; }
 .ready-step p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
 .ready-close { margin: 1.35rem 0 0; max-width: 46rem; color: var(--text-muted); }
 
@@ -1513,7 +1570,7 @@ section p svg {
     background: linear-gradient(180deg, rgba(15, 22, 32, 0.90) 0%, rgba(15, 22, 32, 0.88) 60%, rgba(15, 22, 32, 0.82) 100%);
   }
   .section { padding: 3.5rem 0; }
-  .cards-3, .process-grid, .questions-grid, .serve, .about-split, .contact-grid, .fund-cols, .serve-pills, .cards-2, .service-grid, .footer-grid, .apply-grid, .approach-grid, .program-blocks, .ready-steps, .credentials-list, .meet-samuel-inner, .category-grid {
+  .cards-3, .process-grid, .questions-grid, .serve, .about-split, .contact-grid, .fund-cols, .serve-pills, .cards-2, .service-grid, .footer-grid, .apply-grid, .approach-grid, .program-blocks, .ready-steps, .credentials-list, .meet-samuel-inner, .category-grid, .metro-list {
     grid-template-columns: 1fr;
   }
   .page-hero-split {
