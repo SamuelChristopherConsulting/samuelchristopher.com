@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" role="img" aria-labelledby="logoTitle">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 323" role="img" aria-labelledby="logoTitle">
   <title id="logoTitle">Samuel Christopher Consulting</title>
-  <g fill="none" stroke="#C8861A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-    <!-- Building: slanted roof, doorway, base -->
-    <path d="M8 42 V24 L46 8 V42"/>
-    <path d="M8 42 H46"/>
-    <path d="M22 42 V24 H34 V42"/>
-    <!-- Path / road in front -->
-    <path d="M6 46 C16 45, 22 50, 18 56 C15 60, 6 61, 4 58"/>
-    <path d="M10 46.5 C18 46, 24 51, 20 56"/>
+  <g fill="none" stroke="#C8861A" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.5">
+    <path d="M8 309 H156"/>
+    <path d="M199 309 H339"/>
+    <path d="M40.5 149 L299 13.2"/>
+    <path d="M76.5 309 V130.1"/>
+    <path d="M104.5 159.2 L263.5 74.7 V309"/>
+    <path d="M150.5 309 V134.7"/>
+    <path d="M113 309 V195.5 H150.5 L204 209.5 V309"/>
   </g>
-  <g fill="#ffffff" font-family="'Plus Jakarta Sans', 'Arial Narrow', Arial, sans-serif" font-weight="600" letter-spacing="0.12em">
-    <text x="58" y="30" font-size="13">SAMUEL CHRISTOPHER</text>
-    <text x="58" y="46" font-size="13">CONSULTING</text>
+  <g fill="#ffffff" font-family="'Plus Jakarta Sans', 'Arial Narrow', Arial, sans-serif" font-weight="600" letter-spacing="0.1em">
+    <text x="380" y="155" font-size="42">SAMUEL CHRISTOPHER</text>
+    <text x="380" y="215" font-size="42">CONSULTING</text>
   </g>
 </svg>

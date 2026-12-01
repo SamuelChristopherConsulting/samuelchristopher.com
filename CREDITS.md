@@ -10,7 +10,7 @@ All photographs are free-license images downloaded from Pexels (Pexels License: 
 | `images/seabee-djibouti-2017.jpg` | About page — Samuel with fellow Navy Seabees in Djibouti, 2017 | Samuel Christopher | Personal photograph |
 | `images/about-field.jpg` | Unused stand-in (previous About field-site photo) | Igor Starkov | [Pexels 1117452](https://www.pexels.com/photo/photo-of-people-on-building-under-construction-1117452/) |
 
-The logo and favicon are original line-art recreations of the mark from the GoDaddy draft (gold building / skyline icon with the wordmark “SAMUEL CHRISTOPHER / CONSULTING”).
+The site logo is an original SVG recreation of Samuel Christopher's building mark (gold line art: ground line, two slanted roof beams, vertical posts, and an inner stepped building outline) paired with the wordmark in Plus Jakarta Sans. Colors use the site palette: gold #C8861A, navy #1B2735, and white #ffffff. The favicon uses the same mark on a navy rounded square.
 
 ## About photos
 
