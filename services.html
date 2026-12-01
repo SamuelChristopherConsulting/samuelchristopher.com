@@ -73,11 +73,26 @@
         <header class="section-head">
           <p class="eyebrow">Services</p>
           <h2 class="section-title">The work I can take on</h2>
-          <p class="lede">From the first concept through funding, drainage, and construction support, here is the work I take on.</p>
+          <p class="lede">I organize this work into four service areas, from the first idea through construction. You can work with me on one part of a project or the full process.</p>
         </header>
-        <div class="cards-2 service-grid">
+        <!-- CATEGORY_2_LABEL: "Technical Design & Documentation"
+             Samuel's original name was "Engineering & Documentation".
+             To change it, update every element with class="js-cat-2-label" (this page's jump nav and category header, plus the matching card on index.html). -->
+        <nav class="service-jump" aria-label="Service categories">
+          <a href="#project-development">Project Development</a>
+          <a class="js-cat-2-label" href="#technical-design">Technical Design &amp; Documentation</a>
+          <a href="#funding-budgeting">Funding &amp; Budgeting</a>
+          <a href="#construction-support">Construction Support</a>
+        </nav>
+
+        <section class="service-group" id="project-development" aria-labelledby="project-development-title">
+          <header class="service-group-head">
+            <p class="eyebrow">01</p>
+            <h2 class="section-title" id="project-development-title">Project Development</h2>
+            <p class="lede">I start by helping you understand the project — the site, the constraints, and a practical path forward — before you commit time or money.</p>
+          </header>
+          <div class="cards-2 service-grid">
           <article class="card" id="planning">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12c.6.6 1 1.5 1 2.4V18h6v-1.6c0-.9.4-1.8 1-2.4A7 7 0 0 0 12 2z"/></svg> Planning &amp; Development</p>
             <h3>Project Planning &amp; Feasibility</h3>
             <p>Turn your ideas into practical project plans. Evaluate project needs, site constraints, potential solutions, and preliminary costs before committing resources.</p>
             <ul class="card-list">
@@ -87,8 +102,17 @@
               <li>Permitting and regulatory overview</li>
             </ul>
           </article>
+          </div>
+        </section>
+
+        <section class="service-group" id="technical-design" aria-labelledby="technical-design-title">
+          <header class="service-group-head">
+            <p class="eyebrow">02</p>
+            <h2 class="section-title js-cat-2-label" id="technical-design-title">Technical Design &amp; Documentation</h2>
+            <p class="lede">I prepare drawings and supporting documents that make the work clear for you, contractors, and permitting or funding reviews.</p>
+          </header>
+          <div class="cards-2 service-grid">
           <article class="card" id="drawings">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg> Drawings &amp; Documentation</p>
             <h3>CAD Drafting &amp; Construction Drawings</h3>
             <p>Clear, professional drawings that communicate project requirements to contractors, permitting offices, and funding organizations.</p>
             <ul class="card-list">
@@ -98,41 +122,7 @@
               <li>As-built / record drawings</li>
             </ul>
           </article>
-          <article class="card" id="estimating">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Estimating &amp; Budgeting</p>
-            <h3>Cost Estimating &amp; Budgeting</h3>
-            <p>Develop realistic project budgets and construction cost estimates to support planning, funding applications, and financial decisions.</p>
-            <ul class="card-list">
-              <li>Preliminary cost estimate</li>
-              <li>Detailed cost estimate</li>
-              <li>Budget worksheet and tracking</li>
-              <li>Bid comparison summary</li>
-            </ul>
-          </article>
-          <article class="card" id="funding">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Funding Support</p>
-            <h3>Grant &amp; Funding Preparation</h3>
-            <p>Prepare the supporting documentation needed for funding applications, including project narratives, scopes of work, drawings, and cost estimates.</p>
-            <ul class="card-list">
-              <li>Funding source and eligibility review</li>
-              <li>Grant application narrative and forms</li>
-              <li>Project budget and supporting exhibits</li>
-              <li>Coordination with program administrators</li>
-            </ul>
-          </article>
-          <article class="card" id="floodplain">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg> Floodplain</p>
-            <h3>Flood Zone &amp; Flood Insurance Help</h3>
-            <p>Understand FEMA flood maps, flood zone designations, and potential options for requesting a Letter of Map Amendment (LOMA).</p>
-            <ul class="card-list">
-              <li>FEMA flood map review</li>
-              <li>Elevation Certificate coordination</li>
-              <li>LOMA / LOMR-F application package</li>
-              <li>Floodplain development permit support</li>
-            </ul>
-          </article>
           <article class="card" id="drainage">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M5 19 12 6l7 13"/><path d="M8 14c1.2 1 2.3 1 3.5 0s2.3-1 3.5 0"/></svg> Drainage</p>
             <h3>Small-Site Drainage Solutions</h3>
             <p>Address drainage concerns involving yards, driveways, culverts, parking areas, and community stormwater facilities.</p>
             <ul class="card-list">
@@ -142,8 +132,17 @@
               <li>Coordination with a licensed PE when sealed plans are required</li>
             </ul>
           </article>
+          <article class="card" id="floodplain">
+            <h3>Flood Zone &amp; Flood Insurance Help</h3>
+            <p>Understand FEMA flood maps, flood zone designations, and potential options for requesting a Letter of Map Amendment (LOMA).</p>
+            <ul class="card-list">
+              <li>FEMA flood map review</li>
+              <li>Elevation Certificate coordination</li>
+              <li>LOMA / LOMR-F application package</li>
+              <li>Floodplain development permit support</li>
+            </ul>
+          </article>
           <article class="card" id="stormwater">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg> Stormwater</p>
             <h3>Stormwater Compliance Support</h3>
             <p>Assist small contractors and builders with stormwater management plans, BMP planning, inspections, and permit coordination.</p>
             <ul class="card-list">
@@ -153,8 +152,47 @@
               <li>Permit coordination records</li>
             </ul>
           </article>
+          </div>
+        </section>
+
+        <section class="service-group" id="funding-budgeting" aria-labelledby="funding-budgeting-title">
+          <header class="service-group-head">
+            <p class="eyebrow">03</p>
+            <h2 class="section-title" id="funding-budgeting-title">Funding &amp; Budgeting</h2>
+            <p class="lede">I help you develop a realistic budget and the documentation needed to pursue grants, loans, or other funding.</p>
+          </header>
+          <div class="cards-2 service-grid">
+          <article class="card" id="funding">
+            <h3>Grant &amp; Funding Preparation</h3>
+            <p>Prepare the supporting documentation needed for funding applications, including project narratives, scopes of work, drawings, and cost estimates.</p>
+            <ul class="card-list">
+              <li>Funding source and eligibility review</li>
+              <li>Grant application narrative and forms</li>
+              <li>Project budget and supporting exhibits</li>
+              <li>Coordination with program administrators</li>
+            </ul>
+          </article>
+          <article class="card" id="estimating">
+            <h3>Cost Estimating &amp; Budgeting</h3>
+            <p>Develop realistic project budgets and construction cost estimates to support planning, funding applications, and financial decisions.</p>
+            <ul class="card-list">
+              <li>Preliminary cost estimate</li>
+              <li>Detailed cost estimate</li>
+              <li>Budget worksheet and tracking</li>
+              <li>Bid comparison summary</li>
+            </ul>
+          </article>
+          </div>
+        </section>
+
+        <section class="service-group" id="construction-support" aria-labelledby="construction-support-title">
+          <header class="service-group-head">
+            <p class="eyebrow">04</p>
+            <h2 class="section-title" id="construction-support-title">Construction Support</h2>
+            <p class="lede">I help you prepare bid packages, represent your interests during construction, and keep the work coordinated through completion.</p>
+          </header>
+          <div class="cards-2 service-grid">
           <article class="card" id="bids">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg> Procurement</p>
             <h3>Bid Preparation &amp; Development</h3>
             <p>Develop clear scopes of work, technical specifications, and bid packages to help solicit and evaluate contractor proposals.</p>
             <ul class="card-list">
@@ -164,19 +202,7 @@
               <li>Bid evaluation and recommendation</li>
             </ul>
           </article>
-          <article class="card" id="project-management">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20v2H2z"/><path d="M4 18v-3a8 8 0 0 1 16 0v3"/><path d="M12 7V4"/></svg> Construction</p>
-            <h3>Project Management</h3>
-            <p>Coordinate project activities, contractors, schedules, and budgets to help keep construction moving toward completion.</p>
-            <ul class="card-list">
-              <li>Contractor coordination log</li>
-              <li>Schedule and budget updates</li>
-              <li>Progress reports</li>
-              <li>Project closeout documentation</li>
-            </ul>
-          </article>
           <article class="card" id="owners-representative">
-            <p class="service-cat"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg> Owner's Representative</p>
             <h3>Owner's Representative Services</h3>
             <p>I represent churches, HOAs, nonprofits, and property owners during construction, so you have someone in your corner reviewing the work, the paperwork, and the decisions that affect your budget.</p>
             <ul class="card-list">
@@ -186,7 +212,18 @@
               <li>Punch list and closeout support</li>
             </ul>
           </article>
-        </div>
+          <article class="card" id="project-management">
+            <h3>Project Management</h3>
+            <p>Coordinate project activities, contractors, schedules, and budgets to help keep construction moving toward completion.</p>
+            <ul class="card-list">
+              <li>Contractor coordination log</li>
+              <li>Schedule and budget updates</li>
+              <li>Progress reports</li>
+              <li>Project closeout documentation</li>
+            </ul>
+          </article>
+          </div>
+        </section>
       </div>
     </section>
 
