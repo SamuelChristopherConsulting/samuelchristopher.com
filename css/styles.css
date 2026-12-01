@@ -341,6 +341,9 @@ a.btn-gold:focus-visible, button.btn-gold:focus-visible,
   max-width: 18ch;
   margin-bottom: 1.25rem;
 }
+.page-hero h1.contact-hero-title {
+  color: var(--white);
+}
 .page-hero p { color: var(--text-on-dark); max-width: 44rem; font-size: 1.08rem; }
 .page-hero .eyebrow { color: var(--eyebrow-on-dark); font-size: 0.72rem; }
 
@@ -707,9 +710,9 @@ a.card-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px;
 }
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(11rem, 0.85fr) 0.9fr 1.25fr 1.15fr;
+  grid-template-columns: minmax(11rem, 0.9fr) 1fr 1.15fr 1.25fr;
   gap: 2rem 1.75rem;
-  padding-bottom: 2.75rem;
+  padding-bottom: 2.5rem;
   align-items: start;
 }
 .footer-brand .logo { margin: 0; }
