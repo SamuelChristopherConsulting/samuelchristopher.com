@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Funding Eligibility Assessment | Samuel Christopher Consulting</title>
+  <meta name="description" content="A short, preliminary assessment to help you think through common funding paths for a community or facility project in Colorado. Not a determination of eligibility.">
+  <link rel="canonical" href="https://samuelchristopher.com/assessment.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Samuel Christopher Consulting">
+  <meta property="og:title" content="Funding Eligibility Assessment | Samuel Christopher Consulting">
+  <meta property="og:description" content="A short, preliminary assessment to help you think through common funding paths for a community or facility project in Colorado. Not a determination of eligibility.">
+  <meta property="og:url" content="https://samuelchristopher.com/assessment.html">
+  <meta property="og:image" content="https://samuelchristopher.com/images/og-samuel.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Funding Eligibility Assessment | Samuel Christopher Consulting">
+  <meta name="twitter:description" content="A short, preliminary assessment to help you think through common funding paths for a community or facility project in Colorado. Not a determination of eligibility.">
+  <meta name="twitter:image" content="https://samuelchristopher.com/images/og-samuel.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261130d">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="Samuel Christopher Consulting home">
+        <svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 323" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#C8861A" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.5">
+            <path d="M8 309 H156"/>
+            <path d="M199 309 H339"/>
+            <path d="M40.5 149 L299 13.2"/>
+            <path d="M76.5 309 V130.1"/>
+            <path d="M104.5 159.2 L263.5 74.7 V309"/>
+            <path d="M150.5 309 V134.7"/>
+            <path d="M113 309 V195.5 H150.5 L204 209.5 V309"/>
+          </g>
+        </svg>
+        <span class="logo-wordmark" aria-hidden="true"><span>Samuel Christopher</span><span>Consulting</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="funding-guide.html" class="is-active">Funding Guide</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn-gold" href="contact.html">Get in Touch</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero bg-navy">
+      <div class="wrap">
+        <p class="eyebrow">Funding Guide</p>
+        <h1 class="contact-hero-title">Funding Eligibility Assessment</h1>
+        <p>A short, preliminary set of questions to help you see which common funding paths may be worth a closer look for your project. This is a starting point, not a determination of eligibility or a guarantee of funding.</p>
+      </div>
+    </section>
+
+    <section class="section" id="assessment">
+      <div class="wrap assess-wrap">
+        <noscript>
+          <p class="assess-noscript">This assessment needs JavaScript to run in your browser. You can still <a href="funding-guide.html">read the Funding Guide</a> or <a href="contact.html">email me about your project</a>.</p>
+        </noscript>
+
+        <div id="assess-progress" class="assess-progress" hidden>
+          <div class="assess-progress-top">
+            <p id="assess-step-label">Step 1 of 6</p>
+            <p class="assess-progress-hint">About 5–6 short steps</p>
+          </div>
+          <div class="assess-progress-track" aria-hidden="true">
+            <div class="assess-progress-bar" id="assess-bar" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1"></div>
+          </div>
+          <p class="visually-hidden" id="assess-live" aria-live="polite"></p>
+        </div>
+
+        <form class="assess-form" id="assessment-form" action="#" method="post" novalidate>
+          <div class="hp" aria-hidden="true">
+            <label for="assess-honey">Leave this field empty</label>
+            <input id="assess-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="assess-step" data-step="1">
+            <h2 class="assess-step-title">What kind of organization is this project for?</h2>
+            <p class="assess-help">Choose the option that best fits who would own or apply for the project.</p>
+            <div class="assess-options" role="radiogroup" aria-labelledby="org-legend">
+              <p class="visually-hidden" id="org-legend">Organization type</p>
+              <label class="assess-choice"><input type="radio" name="org" value="nonprofit"><span>Nonprofit</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="church"><span>Church / faith-based organization</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="hoa"><span>HOA</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="municipality"><span>Municipality, special district, or local government</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="private_owner"><span>Private property owner</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="small_business"><span>Small business</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="community"><span>Community organization</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="tribal"><span>Tribal entity</span></label>
+              <label class="assess-choice"><input type="radio" name="org" value="other"><span>Other</span></label>
+            </div>
+            <div class="assess-nav">
+              <button type="button" class="btn btn-gold" data-assess-next>Continue</button>
+            </div>
+          </div>
+
+          <div class="assess-step" data-step="2" hidden>
+            <h2 class="assess-step-title">What is the project’s general purpose?</h2>
+            <p class="assess-help">Select all that apply.</p>
+            <div class="assess-options assess-options--multi">
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="community_facility"><span>Community development / facility</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="infrastructure"><span>Infrastructure</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="drainage"><span>Drainage</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="stormwater"><span>Stormwater</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="building"><span>Building improvements / renovation</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="accessibility"><span>Accessibility (ADA)</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="site"><span>Site improvements</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="recreation"><span>Recreation / parks / trails</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="historic"><span>Historic preservation</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="housing"><span>Housing</span></label>
+              <label class="assess-choice"><input type="checkbox" name="purpose" value="other"><span>Other</span></label>
+            </div>
+            <div id="assess-historic-wrap" class="assess-conditional" hidden>
+              <fieldset>
+                <legend>Is the property listed on a historic register, or officially determined eligible?</legend>
+                <label class="assess-choice"><input type="radio" name="historic_status" value="listed"><span>Yes — listed or officially determined eligible</span></label>
+                <label class="assess-choice"><input type="radio" name="historic_status" value="maybe"><span>In process, or I believe it may be eligible</span></label>
+                <label class="assess-choice"><input type="radio" name="historic_status" value="no"><span>No</span></label>
+                <label class="assess-choice"><input type="radio" name="historic_status" value="not_sure"><span>Not sure</span></label>
+              </fieldset>
+            </div>
+            <div class="assess-nav">
+              <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
+              <button type="button" class="btn btn-gold" data-assess-next>Continue</button>
+            </div>
+          </div>
+
+          <div class="assess-step" data-step="3" hidden>
+            <h2 class="assess-step-title">Where is the project located?</h2>
+            <div class="form-grid assess-fields">
+              <div class="form-field">
+                <label for="assess-state">State <span class="req">*</span></label>
+                <select id="assess-state" name="state">
+                  <option value="">Select a state</option>
+                  <option value="Alabama">Alabama</option>
+                  <option value="Alaska">Alaska</option>
+                  <option value="Arizona">Arizona</option>
+                  <option value="Arkansas">Arkansas</option>
+                  <option value="California">California</option>
+                  <option value="Colorado" selected>Colorado</option>
+                  <option value="Connecticut">Connecticut</option>
+                  <option value="Delaware">Delaware</option>
+                  <option value="District of Columbia">District of Columbia</option>
+                  <option value="Florida">Florida</option>
+                  <option value="Georgia">Georgia</option>
+                  <option value="Hawaii">Hawaii</option>
+                  <option value="Idaho">Idaho</option>
+                  <option value="Illinois">Illinois</option>
+                  <option value="Indiana">Indiana</option>
+                  <option value="Iowa">Iowa</option>
+                  <option value="Kansas">Kansas</option>
+                  <option value="Kentucky">Kentucky</option>
+                  <option value="Louisiana">Louisiana</option>
+                  <option value="Maine">Maine</option>
+                  <option value="Maryland">Maryland</option>
+                  <option value="Massachusetts">Massachusetts</option>
+                  <option value="Michigan">Michigan</option>
+                  <option value="Minnesota">Minnesota</option>
+                  <option value="Mississippi">Mississippi</option>
+                  <option value="Missouri">Missouri</option>
+                  <option value="Montana">Montana</option>
+                  <option value="Nebraska">Nebraska</option>
+                  <option value="Nevada">Nevada</option>
+                  <option value="New Hampshire">New Hampshire</option>
+                  <option value="New Jersey">New Jersey</option>
+                  <option value="New Mexico">New Mexico</option>
+                  <option value="New York">New York</option>
+                  <option value="North Carolina">North Carolina</option>
+                  <option value="North Dakota">North Dakota</option>
+                  <option value="Ohio">Ohio</option>
+                  <option value="Oklahoma">Oklahoma</option>
+                  <option value="Oregon">Oregon</option>
+                  <option value="Pennsylvania">Pennsylvania</option>
+                  <option value="Rhode Island">Rhode Island</option>
+                  <option value="South Carolina">South Carolina</option>
+                  <option value="South Dakota">South Dakota</option>
+                  <option value="Tennessee">Tennessee</option>
+                  <option value="Texas">Texas</option>
+                  <option value="Utah">Utah</option>
+                  <option value="Vermont">Vermont</option>
+                  <option value="Virginia">Virginia</option>
+                  <option value="Washington">Washington</option>
+                  <option value="West Virginia">West Virginia</option>
+                  <option value="Wisconsin">Wisconsin</option>
+                  <option value="Wyoming">Wyoming</option>
+                </select>
+              </div>
+              <div class="form-field" id="assess-county-co-wrap">
+                <label for="assess-county">County</label>
+                <select id="assess-county" name="county">
+                  <option value="">Select a county</option>
+                  <option value="Adams">Adams</option>
+                  <option value="Alamosa">Alamosa</option>
+                  <option value="Arapahoe">Arapahoe</option>
+                  <option value="Archuleta">Archuleta</option>
+                  <option value="Baca">Baca</option>
+                  <option value="Bent">Bent</option>
+                  <option value="Boulder">Boulder</option>
+                  <option value="Broomfield">Broomfield</option>
+                  <option value="Chaffee">Chaffee</option>
+                  <option value="Cheyenne">Cheyenne</option>
+                  <option value="Clear Creek">Clear Creek</option>
+                  <option value="Conejos">Conejos</option>
+                  <option value="Costilla">Costilla</option>
+                  <option value="Crowley">Crowley</option>
+                  <option value="Custer">Custer</option>
+                  <option value="Delta">Delta</option>
+                  <option value="Denver">Denver</option>
+                  <option value="Dolores">Dolores</option>
+                  <option value="Douglas">Douglas</option>
+                  <option value="Eagle">Eagle</option>
+                  <option value="Elbert">Elbert</option>
+                  <option value="El Paso">El Paso</option>
+                  <option value="Fremont">Fremont</option>
+                  <option value="Garfield">Garfield</option>
+                  <option value="Gilpin">Gilpin</option>
+                  <option value="Grand">Grand</option>
+                  <option value="Gunnison">Gunnison</option>
+                  <option value="Hinsdale">Hinsdale</option>
+                  <option value="Huerfano">Huerfano</option>
+                  <option value="Jackson">Jackson</option>
+                  <option value="Jefferson">Jefferson</option>
+                  <option value="Kiowa">Kiowa</option>
+                  <option value="Kit Carson">Kit Carson</option>
+                  <option value="Lake">Lake</option>
+                  <option value="La Plata">La Plata</option>
+                  <option value="Larimer">Larimer</option>
+                  <option value="Las Animas">Las Animas</option>
+                  <option value="Lincoln">Lincoln</option>
+                  <option value="Logan">Logan</option>
+                  <option value="Mesa">Mesa</option>
+                  <option value="Mineral">Mineral</option>
+                  <option value="Moffat">Moffat</option>
+                  <option value="Montezuma">Montezuma</option>
+                  <option value="Montrose">Montrose</option>
+                  <option value="Morgan">Morgan</option>
+                  <option value="Otero">Otero</option>
+                  <option value="Ouray">Ouray</option>
+                  <option value="Park">Park</option>
+                  <option value="Phillips">Phillips</option>
+                  <option value="Pitkin">Pitkin</option>
+                  <option value="Prowers">Prowers</option>
+                  <option value="Pueblo">Pueblo</option>
+                  <option value="Rio Blanco">Rio Blanco</option>
+                  <option value="Rio Grande">Rio Grande</option>
+                  <option value="Routt">Routt</option>
+                  <option value="Saguache">Saguache</option>
+                  <option value="San Juan">San Juan</option>
+                  <option value="San Miguel">San Miguel</option>
+                  <option value="Sedgwick">Sedgwick</option>
+                  <option value="Summit">Summit</option>
+                  <option value="Teller">Teller</option>
+                  <option value="Washington">Washington</option>
+                  <option value="Weld">Weld</option>
+                  <option value="Yuma">Yuma</option>
+                  <option value="Not sure">Not sure / prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-field" id="assess-county-other-wrap" hidden>
+                <label for="assess-county-text">County</label>
+                <input id="assess-county-text" type="text" name="county_other" autocomplete="address-level2">
+              </div>
+              <div class="form-field">
+                <label for="assess-city">City or town</label>
+                <input id="assess-city" type="text" name="city" autocomplete="address-level2">
+              </div>
+            </div>
+            <fieldset class="assess-fieldset">
+              <legend>Is the project in a town or community of about 20,000 people or fewer?</legend>
+              <p class="assess-help">This helps me understand whether USDA Rural Development Community Facilities may be relevant. If you’re not sure, that’s fine.</p>
+              <div class="assess-options assess-options--row" role="radiogroup">
+                <label class="assess-choice"><input type="radio" name="rural" value="yes"><span>Yes</span></label>
+                <label class="assess-choice"><input type="radio" name="rural" value="no"><span>No</span></label>
+                <label class="assess-choice"><input type="radio" name="rural" value="not_sure"><span>Not sure</span></label>
+              </div>
+            </fieldset>
+            <div class="assess-nav">
+              <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
+              <button type="button" class="btn btn-gold" data-assess-next>Continue</button>
+            </div>
+          </div>
+
+          <div class="assess-step" data-step="4" hidden>
+            <h2 class="assess-step-title">What is the estimated budget and project stage?</h2>
+            <div class="form-field form-field-full">
+              <label for="assess-budget">Estimated budget range <span class="req">*</span></label>
+              <select id="assess-budget" name="budget">
+                <option value="">Select a range</option>
+                <option value="under_50k">Under $50,000</option>
+                <option value="50_150k">$50,000–$150,000</option>
+                <option value="150_500k">$150,000–$500,000</option>
+                <option value="500k_1m">$500,000–$1 million</option>
+                <option value="1_5m">$1–5 million</option>
+                <option value="over_5m">$5 million or more</option>
+                <option value="not_sure">Not sure yet</option>
+              </select>
+            </div>
+            <fieldset class="assess-fieldset">
+              <legend>What stage is the project in? <span class="req">*</span></legend>
+              <div class="assess-options" role="radiogroup">
+                <label class="assess-choice"><input type="radio" name="stage" value="conceptual"><span>Conceptual idea</span></label>
+                <label class="assess-choice"><input type="radio" name="stage" value="planning"><span>Planning / in development</span></label>
+                <label class="assess-choice"><input type="radio" name="stage" value="planned"><span>Already planned / designed</span></label>
+                <label class="assess-choice"><input type="radio" name="stage" value="ready"><span>Ready to build</span></label>
+              </div>
+            </fieldset>
+            <div class="assess-nav">
+              <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
+              <button type="button" class="btn btn-gold" data-assess-next>Continue</button>
+            </div>
+          </div>
+
+          <div class="assess-step" data-step="5" hidden>
+            <h2 class="assess-step-title">What financial resources are in place?</h2>
+            <fieldset class="assess-fieldset">
+              <legend>Are matching funds available? <span class="req">*</span></legend>
+              <div class="assess-options" role="radiogroup">
+                <label class="assess-choice"><input type="radio" name="match" value="yes"><span>Yes</span></label>
+                <label class="assess-choice"><input type="radio" name="match" value="some"><span>Some</span></label>
+                <label class="assess-choice"><input type="radio" name="match" value="no"><span>No</span></label>
+                <label class="assess-choice"><input type="radio" name="match" value="not_sure"><span>Not sure</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="assess-fieldset">
+              <legend>Is there an established budget? <span class="req">*</span></legend>
+              <div class="assess-options" role="radiogroup">
+                <label class="assess-choice"><input type="radio" name="budget_ready" value="yes"><span>Yes</span></label>
+                <label class="assess-choice"><input type="radio" name="budget_ready" value="developing"><span>In development</span></label>
+                <label class="assess-choice"><input type="radio" name="budget_ready" value="no"><span>No</span></label>
+                <label class="assess-choice"><input type="radio" name="budget_ready" value="not_sure"><span>Not sure</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="assess-fieldset">
+              <legend>Other resources (optional — select any that apply)</legend>
+              <div class="assess-options assess-options--multi">
+                <label class="assess-choice"><input type="checkbox" name="resources" value="fundraising"><span>Fundraising or donations</span></label>
+                <label class="assess-choice"><input type="checkbox" name="resources" value="reserves"><span>Reserves or savings</span></label>
+                <label class="assess-choice"><input type="checkbox" name="resources" value="loans"><span>Capacity to take on a loan</span></label>
+                <label class="assess-choice"><input type="checkbox" name="resources" value="other_funding"><span>Other committed funding</span></label>
+                <label class="assess-choice"><input type="checkbox" name="resources" value="none"><span>None of these / not sure</span></label>
+              </div>
+            </fieldset>
+            <div class="assess-nav">
+              <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
+              <button type="button" class="btn btn-gold" data-assess-next>Continue</button>
+            </div>
+          </div>
+
+          <div class="assess-step" data-step="6" hidden>
+            <h2 class="assess-step-title">Would you like me to follow up? <span class="assess-optional">(optional)</span></h2>
+            <p class="assess-help">You can view your results without leaving a name or email. If you do share your email and give permission, I may follow up about your results.</p>
+            <div class="form-grid assess-fields">
+              <div class="form-field">
+                <label for="assess-name">Name</label>
+                <input id="assess-name" type="text" name="name" autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label for="assess-email">Email</label>
+                <input id="assess-email" type="email" name="email" autocomplete="email">
+              </div>
+            </div>
+            <label class="assess-consent">
+              <input id="assess-consent" type="checkbox" name="consent" value="yes">
+              <span>You may follow up with me about my results</span>
+            </label>
+            <p class="assess-privacy-note">Your answers are sent to me so I can understand the kinds of projects people are exploring. <a href="privacy.html">See Privacy Policy</a>.</p>
+            <div class="assess-nav">
+              <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
+              <button type="button" class="btn btn-gold" data-assess-next>See my results</button>
+            </div>
+          </div>
+
+          <p class="form-error" id="assess-error" hidden role="alert" tabindex="-1"></p>
+        </form>
+
+        <div class="assess-results" id="assessment-results" hidden></div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="index.html" aria-label="Samuel Christopher Consulting home">
+        <svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 323" aria-hidden="true" focusable="false">
+          <g fill="none" stroke="#C8861A" stroke-width="12" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="2.5">
+            <path d="M8 309 H156"/>
+            <path d="M199 309 H339"/>
+            <path d="M40.5 149 L299 13.2"/>
+            <path d="M76.5 309 V130.1"/>
+            <path d="M104.5 159.2 L263.5 74.7 V309"/>
+            <path d="M150.5 309 V134.7"/>
+            <path d="M113 309 V195.5 H150.5 L204 209.5 V309"/>
+          </g>
+        </svg>
+        <span class="logo-wordmark" aria-hidden="true"><span>Samuel Christopher</span><span>Consulting</span></span>
+      </a>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="funding-guide.html">Funding Guide</a></li>
+          <li><a href="assessment.html">Funding Assessment</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="services.html#project-development">Project Development</a></li>
+          <li><a class="js-cat-2-label" href="services.html#technical-design">Technical Design &amp; Documentation</a></li>
+          <li><a href="services.html#funding-budgeting">Funding &amp; Budgeting</a></li>
+          <li><a href="services.html#construction-support">Construction Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:samuelchristopher.eng@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> samuelchristopher.eng@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <div class="footer-bottom-start">
+        <p>&copy; 2026 Samuel Christopher Consulting LLC</p>
+        <p class="veteran-line">Veteran-Owned · Golden, Colorado</p>
+      </div>
+      <p class="footer-legal-link"><a href="privacy.html">Privacy Policy</a></p>
+    </div>
+  </footer>
+  <script src="js/main.js?v=20261130d"></script>
+  <script src="js/assessment.js?v=20261130d"></script>
+</body>
+</html>
