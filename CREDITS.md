@@ -8,6 +8,7 @@ All photographs are free-license images downloaded from Pexels (Pexels License: 
 | `images/planning-documents.jpg` | Home “Who We Serve” — planning documents and charts | Pexels (photo 590022) | [Pexels 590022](https://www.pexels.com/photo/590022/) |
 | `images/community-construction.jpg` | Unused (formerly Contact page) | Rodolfo Quirós | [Pexels 2219024](https://www.pexels.com/photo/selective-focus-photography-cement-2219024/) |
 | `images/seabee-djibouti-2017.jpg` | About page — Samuel with fellow Navy Seabees in Djibouti, 2017 | Samuel Christopher | Personal photograph |
+| `images/seabee-welding.jpg` (and `-800`, WebP) | About page — Samuel welding during Navy Seabee service | Samuel Christopher | Personal photograph |
 | `images/about-field.jpg` | Unused stand-in (previous About field-site photo) | Igor Starkov | [Pexels 1117452](https://www.pexels.com/photo/photo-of-people-on-building-under-construction-1117452/) |
 | `images/samuel-portrait.jpg` (and `-800`, WebP) | About “Who I Am” intro — full portrait | Samuel Christopher | Professional portrait |
 | `images/samuel-headshot.jpg` (and `-400`, WebP) | Home “Meet Samuel” strip and Contact page; cropped from the high-resolution portrait | Samuel Christopher | Professional portrait (headshot crop) |
@@ -17,4 +18,4 @@ The site logo is an original SVG recreation of Samuel Christopher's building mar
 
 ## About photos
 
-The About page uses two of Samuel’s photographs: a professional portrait (`images/samuel-portrait.jpg`) in the Who I Am intro, and `images/seabee-djibouti-2017.jpg`, a personal photograph of Samuel with fellow Navy Seabees in Djibouti in 2017. A tighter headshot cropped from the same professional portrait is used on the home page and the Contact page.
+The About page uses three of Samuel’s photographs: a professional portrait (`images/samuel-portrait.jpg`) in the Who I Am intro, `images/seabee-djibouti-2017.jpg`, a personal photograph of Samuel with fellow Navy Seabees in Djibouti in 2017, and `images/seabee-welding.jpg`, a personal photograph of Samuel welding during his Navy Seabee service. A tighter headshot cropped from the same professional portrait is used on the home page and the Contact page.
