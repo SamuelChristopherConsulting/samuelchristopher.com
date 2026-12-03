@@ -1996,3 +1996,5 @@ section p svg {
 /* Home: How It Works header colors swapped (gold eyebrow, white title) */
 .how-it-works .section-head .eyebrow { color: var(--gold); }
 .how-it-works .section-head .section-title { color: #fff; }
+.how-it-works .step-num { color: var(--heading-on-dark-sub); }
+.how-it-works .step h3 { color: var(--gold); }
