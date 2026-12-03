@@ -1998,3 +1998,8 @@ section p svg {
 .how-it-works .section-head .section-title { color: #fff; }
 .how-it-works .step-num { color: var(--heading-on-dark-sub); }
 .how-it-works .step h3 { color: var(--gold); }
+.services-hero .eyebrow { color: var(--gold); }
+.services-hero h1 { color: #fff; }
+.check-title { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
+.check-title .icon-badge { margin: 0; flex-shrink: 0; }
+.check-title h3 { margin: 0; }
