@@ -2044,3 +2044,20 @@ section p svg {
 .fr-programs ul { margin: 0 0 0.6rem; padding-left: 1.15rem; }
 .fr-programs li { margin: 0.35rem 0; font-size: 0.95rem; }
 .fr-programs .fr-status { color: var(--text-muted); font-style: italic; }
+
+/* Assessment: optional details and private-owner follow-up */
+.assess-optional-group { margin: 0.5rem 0 1.35rem; padding: 1rem 1.1rem 0.35rem; border: 1px solid var(--line, #e3e0da); border-radius: 12px; background: #faf9f6; }
+.assess-optional-title { font-weight: 700; color: var(--navy); margin: 0 0 0.75rem; }
+.assess-fieldset--sub { margin-bottom: 1rem; }
+.assess-fieldset--sub legend { font-size: 0.98rem; }
+.assess-program-links { font-size: 0.92rem; }
+.assess-program-links a { color: var(--navy); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 2px; }
+.assess-limited { margin: 1rem 0 0; padding: 1rem 1.15rem; background: var(--white, #fff); border: 1px solid var(--gold); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; font-size: 0.97rem; }
+.assess-limited p { margin: 0 0 0.45rem; }
+.assess-limited ul { margin: 0.2rem 0 0.4rem; padding-left: 1.2rem; }
+.assess-limited li { margin: 0.2rem 0; }
+@media print { .assess-program-links a[href]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 0.75rem; word-break: break-all; } }
+.assess-fit--next { background: var(--navy); color: var(--white); }
+.assess-result-card--next { border-color: var(--gold); border-left: 4px solid var(--gold); background: #fffdf8; }
+.assess-next-line { margin: 0.9rem 0 0; font-size: 0.97rem; color: var(--text); }
+.assess-unused-note { margin: 0.9rem 0 0; font-size: 0.88rem; color: var(--text-muted); font-style: italic; }

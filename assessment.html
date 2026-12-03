@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202q">
+  <link rel="stylesheet" href="css/styles.css?v=20261202r">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -102,6 +102,15 @@
               <label class="assess-choice"><input type="radio" name="org" value="community"><span>Community organization</span></label>
               <label class="assess-choice"><input type="radio" name="org" value="tribal"><span>Tribal entity</span></label>
               <label class="assess-choice"><input type="radio" name="org" value="other"><span>Other</span></label>
+            </div>
+            <div id="assess-property-wrap" class="assess-conditional" hidden>
+              <fieldset>
+                <legend>What kind of property is it?</legend>
+                <label class="assess-choice"><input type="radio" name="property_type" value="residential"><span>Residential (a home, including one I rent out)</span></label>
+                <label class="assess-choice"><input type="radio" name="property_type" value="commercial_occupied"><span>Commercial, and my own business occupies it</span></label>
+                <label class="assess-choice"><input type="radio" name="property_type" value="commercial_leased"><span>Commercial, leased to others or held as an investment</span></label>
+                <label class="assess-choice"><input type="radio" name="property_type" value="not_sure"><span>Not sure</span></label>
+              </fieldset>
             </div>
             <div class="assess-nav">
               <button type="button" class="btn btn-gold" data-assess-next>Continue</button>
@@ -276,7 +285,53 @@
               </div>
               <div class="form-field">
                 <label for="assess-city">City or town</label>
-                <input id="assess-city" type="text" name="city" autocomplete="address-level2">
+                <input id="assess-city" type="text" name="city" autocomplete="address-level2" list="assess-city-list" aria-describedby="assess-city-help">
+                <datalist id="assess-city-list">
+                  <option value="Unincorporated area"></option>
+                  <option value="Arvada"></option>
+                  <option value="Aurora"></option>
+                  <option value="Boulder"></option>
+                  <option value="Brighton"></option>
+                  <option value="Broomfield"></option>
+                  <option value="Castle Rock"></option>
+                  <option value="Centennial"></option>
+                  <option value="Colorado Springs"></option>
+                  <option value="Commerce City"></option>
+                  <option value="Denver"></option>
+                  <option value="Edgewater"></option>
+                  <option value="Englewood"></option>
+                  <option value="Erie"></option>
+                  <option value="Evans"></option>
+                  <option value="Federal Heights"></option>
+                  <option value="Firestone"></option>
+                  <option value="Fort Collins"></option>
+                  <option value="Fountain"></option>
+                  <option value="Frederick"></option>
+                  <option value="Golden"></option>
+                  <option value="Greeley"></option>
+                  <option value="Greenwood Village"></option>
+                  <option value="Johnstown"></option>
+                  <option value="Lafayette"></option>
+                  <option value="Lakewood"></option>
+                  <option value="Littleton"></option>
+                  <option value="Lone Tree"></option>
+                  <option value="Longmont"></option>
+                  <option value="Louisville"></option>
+                  <option value="Loveland"></option>
+                  <option value="Manitou Springs"></option>
+                  <option value="Monument"></option>
+                  <option value="Morrison"></option>
+                  <option value="Northglenn"></option>
+                  <option value="Parker"></option>
+                  <option value="Pueblo"></option>
+                  <option value="Sheridan"></option>
+                  <option value="Superior"></option>
+                  <option value="Thornton"></option>
+                  <option value="Westminster"></option>
+                  <option value="Wheat Ridge"></option>
+                  <option value="Windsor"></option>
+                </datalist>
+                <p class="assess-help" id="assess-city-help">Start typing to pick from the list, or type any town. If the project is outside city or town limits, choose “Unincorporated area.”</p>
               </div>
             </div>
             <fieldset class="assess-fieldset">
@@ -354,6 +409,42 @@
                 <label class="assess-choice"><input type="checkbox" name="resources" value="none"><span>None of these / not sure</span></label>
               </div>
             </fieldset>
+            <div class="assess-optional-group">
+              <p class="assess-optional-title">A few more details <span class="assess-optional">(optional — skip any you’re not sure about)</span></p>
+              <fieldset class="assess-fieldset assess-fieldset--sub" id="assess-sponsor-wrap">
+                <legend>Is a city, county, or other local government willing to sponsor or partner on the project?</legend>
+                <div class="assess-options assess-options--row" role="radiogroup">
+                  <label class="assess-choice"><input type="radio" name="sponsor" value="yes"><span>Yes</span></label>
+                  <label class="assess-choice"><input type="radio" name="sponsor" value="no"><span>No</span></label>
+                  <label class="assess-choice"><input type="radio" name="sponsor" value="not_sure"><span>Not sure</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="assess-fieldset assess-fieldset--sub">
+                <legend>Does your organization own the property, or lease it?</legend>
+                <div class="assess-options assess-options--row" role="radiogroup">
+                  <label class="assess-choice"><input type="radio" name="site" value="own"><span>Own</span></label>
+                  <label class="assess-choice"><input type="radio" name="site" value="lease"><span>Lease</span></label>
+                  <label class="assess-choice"><input type="radio" name="site" value="not_sure"><span>Not sure</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="assess-fieldset assess-fieldset--sub">
+                <legend>Does the project mostly serve people with low or moderate incomes?</legend>
+                <div class="assess-options assess-options--row" role="radiogroup">
+                  <label class="assess-choice"><input type="radio" name="lmi" value="yes"><span>Yes</span></label>
+                  <label class="assess-choice"><input type="radio" name="lmi" value="no"><span>No</span></label>
+                  <label class="assess-choice"><input type="radio" name="lmi" value="not_sure"><span>Not sure</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="assess-fieldset assess-fieldset--sub" id="assess-c3-wrap">
+                <legend>Is your organization a 501(c)(3), or does it have a fiscal sponsor?</legend>
+                <div class="assess-options assess-options--row" role="radiogroup">
+                  <label class="assess-choice"><input type="radio" name="c3" value="c3"><span>501(c)(3)</span></label>
+                  <label class="assess-choice"><input type="radio" name="c3" value="fiscal"><span>Fiscal sponsor</span></label>
+                  <label class="assess-choice"><input type="radio" name="c3" value="neither"><span>Neither</span></label>
+                  <label class="assess-choice"><input type="radio" name="c3" value="not_sure"><span>Not sure</span></label>
+                </div>
+              </fieldset>
+            </div>
             <div class="assess-nav">
               <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
               <button type="button" class="btn btn-gold" data-assess-next>Continue</button>
@@ -381,7 +472,7 @@
                 <span>Yes, please contact me about my results</span>
               </label>
             </div>
-            <p class="assess-privacy-note">Your answers are sent to me anonymously so I can understand the kinds of projects people are exploring. Your name and email are only included if you check the box above. <a href="privacy.html">See Privacy Policy</a>.</p>
+            <p class="assess-privacy-note">Your answers are sent to me so I can understand the kinds of projects people are exploring. They are sent without your name or email unless you check the box above. <a href="privacy.html">See Privacy Policy</a>.</p>
             <div class="assess-nav">
               <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
               <button type="button" class="btn btn-gold" data-assess-next>See my results</button>
@@ -448,7 +539,7 @@
       <p class="footer-legal-link"><a href="privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
-  <script src="js/main.js?v=20261202q"></script>
-  <script src="js/assessment.js?v=20261202q"></script>
+  <script src="js/main.js?v=20261202r"></script>
+  <script src="js/assessment.js?v=20261202r"></script>
 </body>
 </html>

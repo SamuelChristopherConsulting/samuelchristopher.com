@@ -91,6 +91,22 @@
     not_sure: "Not sure"
   };
 
+  var PROPERTY_LABELS = {
+    residential: "Residential",
+    commercial_occupied: "Commercial, owner-occupied",
+    commercial_leased: "Commercial, leased or investment",
+    not_sure: "Not sure"
+  };
+
+  var YES_NO_LABELS = { yes: "Yes", no: "No", not_sure: "Not sure" };
+  var SITE_LABELS = { own: "Own", lease: "Lease", not_sure: "Not sure" };
+  var C3_LABELS = { c3: "501(c)(3)", fiscal: "Fiscal sponsor", neither: "Neither", not_sure: "Not sure" };
+  var USDA_MAP_URL = "https://eligibility.sc.egov.usda.gov/eligibility/welcomeAction.do";
+
+  // Optional questions apply only to some organization types.
+  function asksSponsor(org) { return org !== "municipality"; }
+  function asksC3(org) { return org === "nonprofit" || org === "church" || org === "community" || org === "other"; }
+
   var METRO_COUNTIES = {
     "Adams": 1, "Arapahoe": 1, "Boulder": 1, "Broomfield": 1,
     "Denver": 1, "Douglas": 1, "Jefferson": 1
@@ -190,7 +206,8 @@
     "loveland": 1, "pueblo": 1, "thornton": 1, "westminster": 1
   };
   var MHFD_COUNTIES = { "Adams": 1, "Arapahoe": 1, "Boulder": 1, "Broomfield": 1, "Denver": 1, "Douglas": 1, "Jefferson": 1 };
-  var JEFFCO_URBAN_COUNTY = { "edgewater": 1, "golden": 1, "lakeside": 1, "morrison": 1, "wheat ridge": 1 };
+  // Jefferson County cities that receive CDBG directly from HUD (so the county's Urban County program does not cover them).
+  var JEFFCO_OWN_CDBG = { "arvada": 1, "lakewood": 1, "westminster": 1 };
   var ADAMS_URBAN_COUNTY = { "brighton": 1, "northglenn": 1, "federal heights": 1, "bennett": 1 };
   var ADAMS_OWN_PROGRAMS = { "arvada": 1, "aurora": 1, "thornton": 1, "westminster": 1, "commerce city": 1 };
   var ADAMS_OS_QUALIFIED = { "arvada": 1, "aurora": 1, "bennett": 1, "brighton": 1, "commerce city": 1, "federal heights": 1, "northglenn": 1, "thornton": 1, "westminster": 1 };
@@ -207,7 +224,8 @@
       .replace(/\b(city|town|village) of\b/g, " ")
       .replace(/\b(colorado|co)\b\s*$/g, " ")
       .replace(/\s+/g, " ")
-      .trim();
+      .trim()
+      .replace(/^unincorporated\b.*$/, "unincorporated");
   }
   function cityIn(a, names) {
     var c = normCity(a);
@@ -478,9 +496,8 @@
       status: "Check the county page for the current cycle.",
       purposes: ["housing", "community_facility", "building", "accessibility", "infrastructure"], where: function (a) { return countyIs(a, "Jefferson"); },
       fit: function (a) {
-        var c = normCity(a);
-        if (c && !JEFFCO_URBAN_COUNTY[c]) {
-          return { fit: "none", note: "Jefferson County’s CDBG covers only Edgewater, Golden, Lakeside, Morrison, Wheat Ridge, and unincorporated areas; Arvada and Lakewood receive CDBG directly, so check your city’s program." };
+        if (JEFFCO_OWN_CDBG[normCity(a)]) {
+          return { fit: "none", note: "Your city receives CDBG directly from HUD, so Jefferson County’s Urban County CDBG (Edgewater, Golden, Lakeside, Morrison, Wheat Ridge, and unincorporated areas) does not cover it; see your city’s program." };
         }
         return "possible";
       }
@@ -560,7 +577,7 @@
       fit: function (a, c) {
         var city = normCity(a);
         if (city && ADAMS_OWN_PROGRAMS[city]) return { fit: "none", note: "Your city receives CDBG on its own, so Adams County’s Urban County CDBG does not cover it; see your city’s program." };
-        if (c.gov && city && ADAMS_URBAN_COUNTY[city]) return "likely";
+        if (c.gov && city && (ADAMS_URBAN_COUNTY[city] || city === "unincorporated")) return "likely";
         return "possible";
       }
     },
@@ -582,7 +599,7 @@
       purposes: ["recreation", "site"], where: function (a) { return countyIs(a, "Adams"); },
       fit: function (a, c) {
         if (a.org === "hoa") return "none";
-        if (c.gov && (ADAMS_OS_QUALIFIED[normCity(a)] || !normCity(a))) return "likely";
+        if (c.gov && (ADAMS_OS_QUALIFIED[normCity(a)] || !normCity(a) || normCity(a) === "unincorporated")) return "likely";
         return "possible";
       }
     },
@@ -751,7 +768,7 @@
       fit: function (a, c) {
         var city = normCity(a);
         if (city === "greeley") return { fit: "none", note: "Greeley receives CDBG directly, so Weld County’s program does not cover it." };
-        if (c.gov && (!city || WELD_PARTICIPATING[city])) return "likely";
+        if (c.gov && (!city || city === "unincorporated" || WELD_PARTICIPATING[city])) return "likely";
         return "possible";
       }
     },
@@ -850,6 +867,11 @@
       match: radioValue("match"),
       budgetReady: radioValue("budget_ready"),
       resources: checkedValues("resources"),
+      propertyType: radioValue("property_type"),
+      sponsor: radioValue("sponsor"),
+      site: radioValue("site"),
+      lmi: radioValue("lmi"),
+      c3: radioValue("c3"),
       name: fieldValue("assess-name"),
       email: fieldValue("assess-email"),
       consent: !!document.getElementById("assess-consent") && document.getElementById("assess-consent").checked,
@@ -923,11 +945,19 @@
     var historicWrap = document.getElementById("assess-historic-wrap");
     var historicOn = checkedValues("purpose").indexOf("historic") !== -1;
     if (historicWrap) historicWrap.hidden = !historicOn;
+    var org = radioValue("org");
+    var propertyWrap = document.getElementById("assess-property-wrap");
+    if (propertyWrap) propertyWrap.hidden = org !== "private_owner";
+    var sponsorWrap = document.getElementById("assess-sponsor-wrap");
+    if (sponsorWrap) sponsorWrap.hidden = !asksSponsor(org);
+    var c3Wrap = document.getElementById("assess-c3-wrap");
+    if (c3Wrap) c3Wrap.hidden = !asksC3(org);
   }
 
   function validateStep(step) {
     var a = getAnswers();
     if (step === 1 && !a.org) return "Please choose an organization type to continue.";
+    if (step === 1 && a.org === "private_owner" && !a.propertyType) return "Please tell me what kind of property it is, or select “Not sure.”";
     if (step === 2 && !a.purposes.length) return "Please select at least one project purpose to continue.";
     if (step === 2 && hasPurpose(a, "historic") && !a.historicStatus) {
       return "Please tell me whether the property is listed or eligible for historic designation.";
@@ -1040,13 +1070,14 @@
     pathways.push({
       id: "local",
       title: "Local government programs",
-      fit: isGov(org) || (metro && !isForProfit(org) && org !== "hoa") ? "likely" : "possible",
+      fit: isGov(org) || (metro && !isForProfit(org) && org !== "hoa" && org !== "church") ? "likely" : "possible",
       why: metro
         ? "In Denver-metro and other Front Range communities, city or county programs — and partnerships with an eligible local government — are often a practical place to start."
         : "City, county, and other local programs can be a practical path, either as direct funding or as a partner on a larger state or federal application.",
       considerations: isGov(org)
         ? "As a local government, you may be able to apply directly or help sponsor a community project. Program rules, cycles, and match requirements vary. Confirm current opportunities with the relevant city or county."
-        : "Nonprofits and many other applicants typically work through an eligible local government rather than applying on their own. I can help you think through who the applicant or partner might be."
+        : "Nonprofits and many other applicants typically work through an eligible local government rather than applying on their own. I can help you think through who the applicant or partner might be." +
+          (org === "church" ? " Public programs generally can’t pay for worship space, so they tend to fit a church’s community-use spaces or programs rather than the sanctuary." : "")
     });
 
     if (publicLike || cdbgForProfit) {
@@ -1139,25 +1170,50 @@
       });
     }
 
-    if (isForProfit(org)) {
+    var bigBudget = a.budget === "1_5m" || a.budget === "over_5m";
+    var smallBudget = a.budget === "under_50k";
+    var hasRes = function (k) { return a.resources.indexOf(k) !== -1; };
+    var reservesNote = hasRes("reserves") ? " You mentioned reserves or savings, which a lender will usually look at for a down payment or to cover part of the cost, and which can also count toward a grant match." : "";
+    var conventionalTitle = "Conventional / community lender financing";
+    if (org === "small_business" || (org === "private_owner" && a.propertyType === "commercial_occupied")) {
+      var sbaConsider = "SBA borrowers generally must operate for profit, meet applicable size standards, and show the ability to repay. SBA financing is generally not an option for nonprofit organizations, and landlords or investors who do not occupy the property themselves are generally ineligible. Conventional financing through a bank or credit union may also be available, subject to underwriting." + reservesNote;
+      if (bigBudget) sbaConsider += " For a project of $1 million or more involving owner-occupied real estate or major equipment, it’s worth asking a lender about the SBA 504 program (a bank loan paired with a Certified Development Company loan) as well as 7(a).";
       pathways.push({
         id: "sba",
         title: "Private / SBA / conventional financing",
-        fit: org === "small_business" ? "likely" : "possible",
+        fit: (org === "small_business" || hasRes("loans")) ? "likely" : "possible",
         why: org === "small_business"
           ? "SBA-backed and conventional loans are generally available to eligible for-profit small businesses for facilities, construction, and related improvements. These are loans, not grants."
-          : "If the work supports an eligible for-profit business, SBA-backed or conventional financing may be worth discussing with a lender. These are loans, not grants.",
-        considerations: "SBA borrowers generally must operate for profit, meet applicable size standards, and show the ability to repay. SBA financing is generally not an option for nonprofit organizations, and landlords or investors who do not occupy the property themselves are generally ineligible. Conventional financing through a bank or credit union may also be available, subject to underwriting."
+          : "Because your own business occupies the commercial property, SBA-backed or conventional financing may be worth discussing with a lender. These are loans, not grants.",
+        considerations: sbaConsider
       });
-    } else if (isCharitable(org) || org === "hoa" || org === "other") {
+    } else if (org === "private_owner") {
+      var ownerWhy;
+      if (a.propertyType === "residential") {
+        ownerWhy = "SBA loans are for operating businesses, so they generally aren’t an option for a home. A bank, credit union, or home-equity loan may be, and some cities and counties run home-repair programs for income-qualified owners (see the local programs, if any are listed).";
+      } else if (a.propertyType === "commercial_leased") {
+        ownerWhy = "SBA generally does not lend to landlords or investors who don’t occupy the property themselves, so a conventional commercial loan from a bank or credit union is the more realistic path. These are loans, not grants.";
+      } else {
+        ownerWhy = "A bank, credit union, or community development lender may be the most realistic path. If the property is commercial and your own business occupies it, SBA-backed financing may also be worth asking about. These are loans, not grants.";
+      }
       pathways.push({
         id: "sba",
-        title: "Private / SBA / conventional financing",
-        fit: "possible",
+        title: conventionalTitle,
+        fit: hasRes("loans") ? "likely" : "possible",
+        why: ownerWhy,
+        considerations: "A lender will look at your income, credit, the property’s value, and the ability to repay. Confirm terms directly with lenders." + reservesNote
+      });
+    } else if (isCharitable(org) || org === "hoa" || org === "other") {
+      var lenderConsider = "SBA financing is generally not an option for nonprofit organizations. A lender will look at your budget, reserves, donation or assessment income, and collateral, and a loan is sometimes paired with a capital campaign or grants. Confirm terms directly with lenders." + reservesNote;
+      if (bigBudget && org !== "hoa") lenderConsider += " At $1 million or more, many organizations combine a loan with a capital campaign and grants. In qualifying rural areas, USDA Community Facilities direct loans may also be worth asking about.";
+      pathways.push({
+        id: "sba",
+        title: org === "other" ? "Private / SBA / conventional financing" : conventionalTitle,
+        fit: hasRes("loans") && org !== "other" ? "likely" : "possible",
         why: org === "other"
           ? "If your organization is an operating for-profit business, SBA-backed or conventional financing may apply; otherwise a conventional loan from a bank, credit union, or community development lender may still be worth discussing. These are loans, not grants."
-          : "SBA loans are not available to nonprofit organizations, but banks, credit unions, and community development lenders do make facility loans to nonprofits, churches, and HOAs, subject to underwriting and the ability to repay. These are loans, not grants.",
-        considerations: "SBA financing is generally not an option for nonprofit organizations. A lender will look at your budget, reserves, donation or assessment income, and collateral, and a loan is sometimes paired with a capital campaign or grants. Confirm terms directly with lenders."
+          : "Banks, credit unions, and community development lenders make facility loans to nonprofits, churches, and HOAs, subject to underwriting and the ability to repay. (SBA loans are generally not available to these organizations.) These are loans, not grants." + (hasRes("loans") ? " You mentioned capacity to take on a loan, which makes this worth a closer look." : ""),
+        considerations: lenderConsider
       });
     }
 
@@ -1167,7 +1223,7 @@
         title: "Capital campaigns / community fundraising",
         fit: "likely",
         why: "Donations are not limited by rural or urban location. For many churches and nonprofits, a capital campaign — sometimes combined with grants or other sources — is a realistic way to fund a facility project or to build the matching funds a grant program may require.",
-        considerations: "A campaign does not have a standard match requirement of its own, but it does take a clear project story, a realistic budget, and time. If you also pursue grants, some programs will want to see committed contributions."
+        considerations: "A campaign does not have a standard match requirement of its own, but it does take a clear project story, a realistic budget, and time. If you also pursue grants, some programs will want to see committed contributions." + (hasRes("fundraising") ? " You mentioned fundraising or donations already in place, which is a strong foundation for a campaign." : "")
       });
     }
 
@@ -1175,27 +1231,28 @@
       pathways.push({
         id: "campaign",
         title: "Capital campaigns / community fundraising",
-        fit: "possible",
+        fit: hasRes("fundraising") ? "likely" : "possible",
         why: "If your organization is a nonprofit, church, or community group, a capital campaign — sometimes combined with grants or other sources — can be a realistic way to fund a facility project or to build the matching funds a grant program may require.",
         considerations: "A campaign takes a clear project story, a realistic budget, and time. If you also pursue grants, some programs will want to see committed contributions."
       });
     }
 
+    var readyMsgs = [];
     if (a.match === "no") {
+      readyMsgs.push("Because matching funds are not in place yet, it may help to look at fundraising, reserves, or a capital campaign alongside any grant research. Many programs require a cash match or other committed funds.");
+    }
+    if (a.stage === "conceptual" || a.budgetReady === "no") {
+      readyMsgs.push("Most funding applications need a clearly defined project and a realistic budget, even at a preliminary level. Getting those pieces in place is often the most useful next step.");
+    }
+    if (readyMsgs.length) {
+      var readyFirst = (a.budgetReady === "no" && a.match === "no") || a.stage === "conceptual";
       pathways.push({
         id: "other",
-        title: "Other considerations",
-        fit: "possible",
-        why: "Because matching funds are not in place yet, it may help to look at fundraising, reserves, or a capital campaign alongside any grant research. Many programs require a cash match or other committed funds.",
+        title: readyFirst ? "Start here: getting funding-ready" : "Other considerations",
+        fit: "next",
+        pinned: readyFirst,
+        why: readyMsgs.join(" "),
         considerations: "I can help you think through a practical order of work — clarifying the project, developing a budget, and identifying which paths are worth a closer look — before you spend time on an application."
-      });
-    } else if (a.stage === "conceptual" || a.budgetReady === "no") {
-      pathways.push({
-        id: "other",
-        title: "Other considerations",
-        fit: "possible",
-        why: "Most funding applications need a clearly defined project and a realistic budget, even at a preliminary level. Getting those pieces in place is often the most useful next step.",
-        considerations: "I can help you shape the project description, estimate costs, and prepare the supporting documents many programs ask for."
       });
     }
 
@@ -1291,15 +1348,101 @@
       // A card is never shown as weaker than the best named program inside it.
       if (rank[list[0].fit] < rank[p.fit]) p.fit = list[0].fit;
     });
+    function find(id) {
+      for (var i = 0; i < pathways.length; i++) if (pathways[i].id === id) return pathways[i];
+      return null;
+    }
+    function addNote(p, key, text) {
+      if (!p) return;
+      p[key] = (p[key] ? p[key] + " " : "") + text;
+    }
+
+    // The state card is not shown as Possible when every named state program inside it is ruled out.
+    var stateCard = find("state");
+    if (stateCard && stateCard.fit === "possible" && stateCard.programs && stateCard.programs.length &&
+        stateCard.programs.every(function (q) { return q.fit === "none"; })) {
+      stateCard.fit = "none";
+      stateCard.why = "Based on your answers, the Colorado state programs I checked (listed below) don’t appear to fit this applicant type or location.";
+      stateCard.considerations = noneConsiderations;
+    }
+
+    // Optional answers (sponsor, site control, income served, 501(c)(3)) adjust the reasons lightly.
+    var cdbgCard = find("cdbg");
+    var usdaCard = find("usda");
+    var localCard = find("local");
+    var foundationCard = find("foundation");
+    var sponsorAsked = asksSponsor(org) && a.sponsor;
+    if (cdbgCard && cdbgCard.fit !== "none") {
+      if (sponsorAsked && a.sponsor === "yes") addNote(cdbgCard, "considerations", "You mentioned a local government is willing to sponsor or partner, which is usually the key first step for a CDBG request.");
+      if (sponsorAsked && a.sponsor === "no" && org !== "tribal") addNote(cdbgCard, "considerations", "Because CDBG reaches most applicants through a local government, finding a sponsor or partner would be an early step.");
+      if (a.lmi === "yes") addNote(cdbgCard, "why", "You indicated the project mostly serves people with low or moderate incomes, which lines up with CDBG’s main national objective.");
+      if (a.lmi === "no") addNote(cdbgCard, "considerations", "Since the project may not mostly serve low- and moderate-income people, it would need to meet another national objective, which is less common.");
+      if (smallBudget) addNote(cdbgCard, "considerations", "For a project under $50,000, keep in mind that federal funds bring requirements such as environmental review and, for construction, federal labor standards, which can be a lot of paperwork for a small project.");
+      if (cdbgCard.fit === "possible" && a.lmi === "yes" && (isGov(org) || a.sponsor === "yes") && org !== "tribal" && !cdbgForProfit) cdbgCard.fit = "likely";
+    }
+    if (usdaCard && usdaCard.fit !== "none") {
+      if (a.lmi === "yes") addNote(usdaCard, "considerations", "USDA’s grant share is higher in smaller, lower-income communities (based on the service area’s median household income), so the income profile you described may help.");
+      if (ruralUnsure) addNote(usdaCard, "why", "Because you weren’t sure about the population, it’s worth checking USDA’s eligibility map for the exact address.");
+      usdaCard.links = [{ label: "USDA Rural Development eligibility map", url: USDA_MAP_URL }];
+    }
+    if (localCard && localCard.fit !== "none") {
+      if (sponsorAsked && a.sponsor === "yes") addNote(localCard, "considerations", "Since a local government may sponsor or partner, it’s worth asking them early which of their programs and funding cycles fit.");
+      if (smallBudget) addNote(localCard, "why", "For a project under $50,000, smaller local grants (city or county neighborhood and community grants, or a community foundation) are often a better fit than large state or federal programs.");
+    }
+    if (a.site === "lease") {
+      ["cdbg", "usda", "state", "local"].forEach(function (id) {
+        var c = find(id);
+        if (c && c.fit !== "none") addNote(c, "considerations", "Because you lease the property, capital programs will usually ask about site control — ownership or a long-term lease, plus the owner’s written consent — so it’s worth checking your lease terms early.");
+      });
+    }
+    if (foundationCard && foundationCard.fit !== "none" && asksC3(org)) {
+      if (a.c3 === "neither") {
+        if (org === "church") {
+          addNote(foundationCard, "considerations", "Churches are generally treated as tax-exempt without applying to the IRS, but some funders ask for a 501(c)(3) determination letter or work through a fiscal sponsor, so check each funder’s requirements.");
+        } else {
+          addNote(foundationCard, "considerations", "Because your organization isn’t a 501(c)(3) and doesn’t have a fiscal sponsor yet, finding a fiscal sponsor is usually the first step; most foundations require one or the other.");
+          if (foundationCard.fit === "likely") foundationCard.fit = "possible";
+        }
+      } else if (a.c3 === "fiscal") {
+        addNote(foundationCard, "considerations", "With a fiscal sponsor, many foundations can consider your request through that sponsor.");
+      }
+    }
+    if (hasRes("other_funding")) {
+      var campaignCard = find("campaign");
+      addNote(campaignCard && campaignCard.fit !== "none" ? campaignCard : find("other"), "considerations", "Other committed funding can often count toward a grant match, so keep a record of those commitments.");
+    }
+
+    // Fundraising already in place moves the campaign to the top of the Good matches.
+    var campaignLead = find("campaign");
+    if (campaignLead && campaignLead.fit === "likely" && hasRes("fundraising")) campaignLead.lead = true;
+
+    // For a church, private funders lead the government options within the same tier.
+    var churchFoundation = org === "church" ? find("foundation") : null;
+    if (churchFoundation) churchFoundation.tierLead = true;
+
+    var order = { likely: 1, next: 1.5, possible: 2, none: 3 };
+    pathways.forEach(function (p, i) { p._i = i; });
     pathways.sort(function (x, y) {
-      var rx = rank.hasOwnProperty(x.fit) ? rank[x.fit] : 3;
-      var ry = rank.hasOwnProperty(y.fit) ? rank[y.fit] : 3;
-      return rx - ry;
+      var rx = x.pinned ? 0 : x.lead ? 0.5 : (order.hasOwnProperty(x.fit) ? order[x.fit] : 4) - (x.tierLead ? 0.1 : 0);
+      var ry = y.pinned ? 0 : y.lead ? 0.5 : (order.hasOwnProperty(y.fit) ? order[y.fit] : 4) - (y.tierLead ? 0.1 : 0);
+      return rx - ry || x._i - y._i;
     });
+    pathways.forEach(function (p) { delete p._i; delete p.lead; delete p.tierLead; });
     return pathways;
   }
 
+  function optionalRows(a) {
+    var rows = [];
+    if (a.org === "private_owner" && a.propertyType) rows.push(["Property type", PROPERTY_LABELS[a.propertyType] || a.propertyType]);
+    if (asksSponsor(a.org) && a.sponsor) rows.push(["Local government sponsor or partner", YES_NO_LABELS[a.sponsor] || a.sponsor]);
+    if (a.site) rows.push(["Own or lease", SITE_LABELS[a.site] || a.site]);
+    if (a.lmi) rows.push(["Mostly serves low- and moderate-income people", YES_NO_LABELS[a.lmi] || a.lmi]);
+    if (asksC3(a.org) && a.c3) rows.push(["501(c)(3) or fiscal sponsor", C3_LABELS[a.c3] || a.c3]);
+    return rows;
+  }
+
   function fitLabel(fit) {
+    if (fit === "next") return "Next step";
     if (fit === "likely") return "Good match";
     if (fit === "possible") return "Possible match";
     if (fit === "none") return "Doesn't qualify";
@@ -1324,7 +1467,39 @@
     var ruralNote = "";
     if (a.rural === "no") {
       ruralNote = "<p class=\"assess-results-note\">Because the project is in a community of more than about 20,000 people, USDA Rural Development Community Facilities is generally not a fit. Eligible areas for the direct loan and grant program typically have populations of 20,000 or fewer (USDA describes a separate loan-guarantee program, in which a commercial lender makes the loan, for areas of up to 50,000). Most Denver-metro communities are above those limits; a few smaller or outlying places may still qualify, and USDA can confirm a specific location.</p>";
+    } else if (a.rural === "not_sure") {
+      ruralNote = "<p class=\"assess-results-note\">You weren’t sure about the community’s population, so I haven’t ruled out USDA Rural Development. It’s worth checking the exact address on <a href=\"" + USDA_MAP_URL + "\" target=\"_blank\" rel=\"noopener\">USDA’s eligibility map</a> (choose Community Facilities).</p>";
     }
+
+    // One honest summary when nothing comes back as a Good match.
+    var limitedHtml = "";
+    var anyGood = pathways.some(function (p) { return p.fit === "likely"; });
+    if (!anyGood) {
+      var sbaOk = a.org === "small_business" || (a.org === "private_owner" && a.propertyType === "commercial_occupied");
+      var talks = [
+        "<li><strong>Your city or county.</strong> Ask whether they run a program for this kind of project, or would sponsor or partner on one.</li>",
+        "<li><strong>A bank, credit union, or community lender" + (sbaOk ? " (including an SBA lender)" : "") + ".</strong> Ask what financing could look like for the size of the project.</li>"
+      ];
+      if (a.org !== "municipality" && a.org !== "tribal") {
+        talks.push("<li><strong>A nonprofit partner or fiscal sponsor.</strong> If the project serves the wider community, a partner can sometimes open doors to grants you can’t apply for directly.</li>");
+      }
+      talks.push("<li><strong>Me.</strong> I’m happy to talk through what you’re trying to do and which of these conversations to start with. The first call is free.</li>");
+      limitedHtml =
+        "<div class=\"assess-limited\" role=\"note\">" +
+          "<p><strong>Limited options — here’s the conversation to have.</strong> Based on your answers, none of the paths below is a strong match right now. That’s common for " + escapeHtml(orgPhrase(a.org)) + ", because most grant programs are built for local governments and nonprofits. A few conversations are usually more useful than more research:</p>" +
+          "<ul>" + talks.join("") + "</ul>" +
+        "</div>";
+    }
+
+    var NEXT_BY_STAGE = {
+      conceptual: "Write a short description of the project and the need it meets, and get a rough cost range. That’s usually the first thing funders and lenders ask for.",
+      planning: "Firm up the scope, a preliminary budget, and who the applicant will be (including any local government partner), then note the application deadlines for the paths below.",
+      planned: "Check upcoming deadlines and match requirements for the paths below, and gather what applications usually ask for: cost estimates, plans, and proof of ownership or site control.",
+      ready: "Many grant programs won’t pay for work that starts before an award, so confirm timing with each program before construction begins. A loan or a campaign may fit a ready-to-build schedule better."
+    };
+    var nextHtml = NEXT_BY_STAGE[a.stage]
+      ? "<p class=\"assess-next-line\"><strong>What to do next (" + escapeHtml((STAGE_LABELS[a.stage] || "").toLowerCase()) + "):</strong> " + escapeHtml(NEXT_BY_STAGE[a.stage]) + "</p>"
+      : "";
 
     var answerRows = [
       ["Organization type", ORG_LABELS[a.org] || a.org],
@@ -1340,6 +1515,7 @@
     if (hasPurpose(a, "historic") && a.historicStatus) {
       answerRows.splice(2, 0, ["Historic status", HISTORIC_LABELS[a.historicStatus] || a.historicStatus]);
     }
+    optionalRows(a).forEach(function (row) { answerRows.push(row); });
 
     var answersHtml = answerRows.map(function (row) {
       return "<div class=\"assess-answer\"><dt>" + escapeHtml(row[0]) + "</dt><dd>" + escapeHtml(row[1]) + "</dd></div>";
@@ -1368,11 +1544,16 @@
           "</div>";
       }
       return (
-        "<article class=\"assess-result-card" + (programsHtml ? " assess-result-card--wide" : "") + "\">" +
+        "<article class=\"assess-result-card" + (programsHtml || p.pinned ? " assess-result-card--wide" : "") + (p.fit === "next" ? " assess-result-card--next" : "") + "\">" +
           "<p class=\"assess-fit assess-fit--" + escapeHtml(p.fit) + "\">" + escapeHtml(fitLabel(p.fit)) + "</p>" +
           "<h3>" + escapeHtml(p.title) + "</h3>" +
           "<p><strong>" + whyHeading + "</strong> " + escapeHtml(p.why) + "</p>" +
           "<p><strong>Eligibility considerations.</strong> " + escapeHtml(p.considerations) + "</p>" +
+          (p.links && p.links.length
+            ? "<p class=\"assess-program-links\"><strong>Helpful link.</strong> " + p.links.map(function (l) {
+                return "<a href=\"" + escapeHtml(l.url) + "\" target=\"_blank\" rel=\"noopener\">" + escapeHtml(l.label) + "</a>";
+              }).join(" · ") + "</p>"
+            : "") +
           programsHtml +
         "</article>"
       );
@@ -1389,16 +1570,20 @@
             "<ul>" +
               "<li><strong>Good match</strong> means your answers line up well with who this kind of funding usually supports. It is a strong place to start looking.</li>" +
               "<li><strong>Possible match</strong> means it could work depending on the details, so it is worth a closer look.</li>" +
+              "<li><strong>Next step</strong> is practical groundwork that will make any of these paths easier.</li>" +
               "<li><strong>Doesn't qualify</strong> means, based on your answers, your project does not appear to meet this program's basic requirements.</li>" +
             "</ul>" +
           "</div>" +
           ruralNote +
+          nextHtml +
+          limitedHtml +
         "</header>" +
         "<div class=\"assess-result-grid\">" + cards + "</div>" +
         "<section class=\"assess-summary\" aria-labelledby=\"assess-summary-title\">" +
           "<h3 id=\"assess-summary-title\">Your answers</h3>" +
           "<p class=\"assess-print-meta\">Samuel Christopher Consulting · samuelchristopher.com · " + escapeHtml(date) + "</p>" +
           "<dl class=\"assess-answers\">" + answersHtml + "</dl>" +
+          "<p class=\"assess-unused-note\">Most of these answers shape the results above. A few details — such as a mid-range budget amount or a budget that’s still in development — don’t change the results; I use them only for my follow-up conversation with you.</p>" +
         "</section>" +
         "<div class=\"assess-results-actions no-print\">" +
           "<button type=\"button\" class=\"btn btn-gold\" id=\"assess-print\">Print / Save as PDF</button>" +
@@ -1464,6 +1649,9 @@
     if (hasPurpose(a, "historic") && a.historicStatus) {
       data.append("historic_status", HISTORIC_LABELS[a.historicStatus] || a.historicStatus);
     }
+    optionalRows(a).forEach(function (row) {
+      data.append(row[0].toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, ""), row[1]);
+    });
     data.append("matched_funding_categories", pathways.map(function (p) {
       return p.title + " (" + fitLabel(p.fit) + ")";
     }).join("; "));
