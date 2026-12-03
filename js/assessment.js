@@ -1401,7 +1401,7 @@
           "<dl class=\"assess-answers\">" + answersHtml + "</dl>" +
         "</section>" +
         "<div class=\"assess-results-actions no-print\">" +
-          "<button type=\"button\" class=\"btn btn-navy\" id=\"assess-print\">Print / Save as PDF</button>" +
+          "<button type=\"button\" class=\"btn btn-gold\" id=\"assess-print\">Print / Save as PDF</button>" +
           "<a class=\"btn btn-gold\" href=\"contact.html\">Talk with me about these results</a>" +
           "<button type=\"button\" class=\"btn btn-outline-navy\" id=\"assess-restart\">Start over</button>" +
         "</div>" +
