@@ -147,6 +147,21 @@
     return org === "small_business" || org === "private_owner";
   }
 
+  function orgPhrase(org) {
+    var phrases = {
+      nonprofit: "a nonprofit",
+      church: "a church or faith-based organization",
+      hoa: "an HOA",
+      municipality: "a municipality, special district, or local government",
+      private_owner: "a private property owner",
+      small_business: "a small business",
+      community: "a community organization",
+      tribal: "a tribal entity",
+      other: "an organization you described as “Other”"
+    };
+    return phrases[org] || "this organization type";
+  }
+
   function isCO(answers) {
     return answers.state === "Colorado";
   }
@@ -463,13 +478,99 @@
       });
     }
 
+    var already = {};
+    pathways.forEach(function (p) { already[p.id] = true; });
+
+    var noneConsiderations = "This is based on the answers you provided, not a formal eligibility decision. Please confirm with the program if you think it may still apply, or talk with me and I can help you think through other options.";
+
+    function addIfMissing(id, title, why) {
+      if (already[id]) return;
+      already[id] = true;
+      pathways.push({
+        id: id,
+        title: title,
+        fit: "none",
+        why: why,
+        considerations: noneConsiderations
+      });
+    }
+
+    var orgDescribed = orgPhrase(org);
+
+    addIfMissing(
+      "cdbg",
+      "CDBG",
+      "CDBG generally supports community development projects through local governments and eligible nonprofits; you indicated " + orgDescribed + "."
+    );
+
+    var usdaWhy;
+    if (ruralNo && !cfApplicant) {
+      usdaWhy = "USDA Community Facilities generally serves public bodies, community-based nonprofits, and federally recognized tribes in rural areas of 20,000 residents or fewer. You indicated " + orgDescribed + " in a larger community.";
+    } else if (ruralNo) {
+      usdaWhy = "USDA Community Facilities generally serves rural areas of 20,000 residents or fewer; you indicated the project is in a larger community.";
+    } else if (!cfApplicant) {
+      usdaWhy = "USDA Community Facilities is generally for public bodies, community-based nonprofits, and federally recognized tribes; you indicated " + orgDescribed + ".";
+    } else {
+      usdaWhy = "Based on your answers, USDA Community Facilities does not appear to meet this program’s basic requirements.";
+    }
+    addIfMissing("usda", "USDA Rural Development Community Facilities", usdaWhy);
+
+    addIfMissing(
+      "state",
+      "State grants & programs",
+      "Based on your answers, state grant programs do not appear to be a strong starting point for this project."
+    );
+
+    addIfMissing(
+      "local",
+      "Local government programs",
+      "Based on your answers, local city or county programs do not appear to be a strong starting point for this project."
+    );
+
+    addIfMissing(
+      "foundation",
+      "Foundation & private grants",
+      "Most private foundations focus their grants on nonprofits, churches, and other charitable or public-benefit applicants; you indicated " + orgDescribed + "."
+    );
+
+    addIfMissing(
+      "sba",
+      "Private / SBA / conventional financing",
+      "SBA loans are for eligible small businesses; you indicated " + orgDescribed + "."
+    );
+
+    addIfMissing(
+      "campaign",
+      "Capital campaigns / community fundraising",
+      "A capital campaign is typically a fundraising path for nonprofits, churches, and community organizations; you indicated " + orgDescribed + "."
+    );
+
+    var federalWhy;
+    if (!publicLike && !communityLike) {
+      federalWhy = "The federal programs I most often review, such as CDBG and USDA Community Facilities, are generally for public, nonprofit, tribal, or similar applicants; you indicated " + orgDescribed + ". Those programs also tend to support community facilities, infrastructure, housing, and related improvements, which may not line up with the project purpose you selected.";
+    } else if (!publicLike) {
+      federalWhy = "The federal programs I most often review, such as CDBG and USDA Community Facilities, are generally for public, nonprofit, tribal, or similar applicants; you indicated " + orgDescribed + ".";
+    } else if (!communityLike) {
+      federalWhy = "The federal programs I most often review, such as CDBG and USDA Community Facilities, tend to support community facilities, infrastructure, housing, and related improvements. Based on the project purpose you selected, they do not appear to be a strong starting point.";
+    } else {
+      federalWhy = "Based on your answers, the federal grant programs I most often review do not appear to be a strong starting point.";
+    }
+    addIfMissing("federal", "Federal grants", federalWhy);
+
+    var rank = { likely: 0, possible: 1, none: 2 };
+    pathways.sort(function (x, y) {
+      var rx = rank.hasOwnProperty(x.fit) ? rank[x.fit] : 3;
+      var ry = rank.hasOwnProperty(y.fit) ? rank[y.fit] : 3;
+      return rx - ry;
+    });
     return pathways;
   }
 
   function fitLabel(fit) {
     if (fit === "likely") return "Good match";
     if (fit === "possible") return "Possible match";
-    return "Less likely match";
+    if (fit === "none") return "Doesn't qualify";
+    return "Doesn't qualify";
   }
 
   function escapeHtml(str) {
@@ -512,11 +613,12 @@
     }).join("");
 
     var cards = pathways.map(function (p) {
+      var whyHeading = p.fit === "none" ? "Why it may not fit." : "Why it may fit.";
       return (
         "<article class=\"assess-result-card\">" +
           "<p class=\"assess-fit assess-fit--" + escapeHtml(p.fit) + "\">" + escapeHtml(fitLabel(p.fit)) + "</p>" +
           "<h3>" + escapeHtml(p.title) + "</h3>" +
-          "<p><strong>Why it may fit.</strong> " + escapeHtml(p.why) + "</p>" +
+          "<p><strong>" + whyHeading + "</strong> " + escapeHtml(p.why) + "</p>" +
           "<p><strong>Eligibility considerations.</strong> " + escapeHtml(p.considerations) + "</p>" +
         "</article>"
       );
@@ -533,7 +635,7 @@
             "<ul>" +
               "<li><strong>Good match</strong> means your answers line up well with who this kind of funding usually supports. It is a strong place to start looking.</li>" +
               "<li><strong>Possible match</strong> means it could work depending on the details, so it is worth a closer look.</li>" +
-              "<li><strong>Less likely match</strong> means it may not fit as well based on your answers, but it could still be an option.</li>" +
+              "<li><strong>Doesn't qualify</strong> means, based on your answers, your project does not appear to meet this program's basic requirements.</li>" +
             "</ul>" +
           "</div>" +
           ruralNote +
