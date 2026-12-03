@@ -2005,3 +2005,11 @@ section p svg {
 .check-title h3 { margin: 0; }
 .program-head .program-num { color: var(--gold); }
 .program-head h3 { color: #fff; }
+
+[hidden] { display: none !important; }
+.assess-optin { border: 1px solid var(--line, #e3e0da); border-radius: 12px; padding: 1.1rem 1.25rem; margin: 1rem 0; background: #faf9f6; }
+.assess-optin-title { font-weight: 700; color: var(--navy); margin: 0 0 0.3rem; }
+.assess-legend { background: #faf9f6; border: 1px solid #e3e0da; border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0; font-size: 0.95rem; }
+.assess-legend p { margin: 0 0 0.35rem; }
+.assess-legend ul { margin: 0; padding-left: 1.2rem; }
+.assess-legend li { margin: 0.2rem 0; }

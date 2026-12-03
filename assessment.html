@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202g">
+  <link rel="stylesheet" href="css/styles.css?v=20261202k">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
     </div>
   </header>
   <main id="main">
-    <section class="page-hero bg-navy">
+    <section class="page-hero bg-navy services-hero">
       <div class="wrap">
         <p class="eyebrow">Funding Guide</p>
         <h1 class="contact-hero-title">Funding Eligibility Assessment</h1>
@@ -362,23 +362,27 @@
           </div>
 
           <div class="assess-step" data-step="6" hidden>
-            <h2 class="assess-step-title">Would you like me to follow up? <span class="assess-optional">(optional)</span></h2>
-            <p class="assess-help">You can view your results without leaving a name or email. If you do share your email and give permission, I may follow up about your results.</p>
-            <div class="form-grid assess-fields">
-              <div class="form-field">
-                <label for="assess-name">Name</label>
-                <input id="assess-name" type="text" name="name" autocomplete="name">
+            <h2 class="assess-step-title">Your results are ready</h2>
+            <p class="assess-help">Click <strong>See my results</strong> to view them right away. You don't need to share any personal information.</p>
+            <div class="assess-optin">
+              <p class="assess-optin-title">Want to talk through your results? <span class="assess-optional">(optional)</span></p>
+              <p class="assess-help">If you'd like me to reach out, leave your name and email and check the box below. Otherwise, leave these blank.</p>
+              <div class="form-grid assess-fields">
+                <div class="form-field">
+                  <label for="assess-name">Name</label>
+                  <input id="assess-name" type="text" name="name" autocomplete="name">
+                </div>
+                <div class="form-field">
+                  <label for="assess-email">Email</label>
+                  <input id="assess-email" type="email" name="email" autocomplete="email">
+                </div>
               </div>
-              <div class="form-field">
-                <label for="assess-email">Email</label>
-                <input id="assess-email" type="email" name="email" autocomplete="email">
-              </div>
+              <label class="assess-consent">
+                <input id="assess-consent" type="checkbox" name="consent" value="yes">
+                <span>Yes, please contact me about my results</span>
+              </label>
             </div>
-            <label class="assess-consent">
-              <input id="assess-consent" type="checkbox" name="consent" value="yes">
-              <span>You may follow up with me about my results</span>
-            </label>
-            <p class="assess-privacy-note">Your answers are sent to me so I can understand the kinds of projects people are exploring. <a href="privacy.html">See Privacy Policy</a>.</p>
+            <p class="assess-privacy-note">Your answers are sent to me anonymously so I can understand the kinds of projects people are exploring. Your name and email are only included if you check the box above. <a href="privacy.html">See Privacy Policy</a>.</p>
             <div class="assess-nav">
               <button type="button" class="btn btn-outline-navy" data-assess-back>Back</button>
               <button type="button" class="btn btn-gold" data-assess-next>See my results</button>
@@ -445,7 +449,7 @@
       <p class="footer-legal-link"><a href="privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
-  <script src="js/main.js?v=20261202g"></script>
-  <script src="js/assessment.js?v=20261202g"></script>
+  <script src="js/main.js?v=20261202k"></script>
+  <script src="js/assessment.js?v=20261202k"></script>
 </body>
 </html>

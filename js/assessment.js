@@ -467,9 +467,9 @@
   }
 
   function fitLabel(fit) {
-    if (fit === "likely") return "Likely applies";
-    if (fit === "possible") return "May apply";
-    return "Limited fit";
+    if (fit === "likely") return "Good match";
+    if (fit === "possible") return "Possible match";
+    return "Less likely match";
   }
 
   function escapeHtml(str) {
@@ -528,6 +528,14 @@
           "<p class=\"eyebrow\">Your results</p>" +
           "<h2 class=\"assess-results-title\" id=\"assess-results-title\" tabindex=\"-1\">Funding paths that may be worth a closer look</h2>" +
           "<p class=\"assess-disclaimer\" role=\"note\"><strong>This is a preliminary starting point, not a determination of eligibility or a guarantee of funding.</strong> Program rules, deadlines, and match percentages change. Please confirm current requirements with each program. I can help you think through next steps, but I do not award funding or make eligibility decisions for any program.</p>" +
+          "<div class=\"assess-legend\">" +
+            "<p><strong>How to read these results:</strong></p>" +
+            "<ul>" +
+              "<li><strong>Good match</strong> means your answers line up well with who this kind of funding usually supports. It is a strong place to start looking.</li>" +
+              "<li><strong>Possible match</strong> means it could work depending on the details, so it is worth a closer look.</li>" +
+              "<li><strong>Less likely match</strong> means it may not fit as well based on your answers, but it could still be an option.</li>" +
+            "</ul>" +
+          "</div>" +
           ruralNote +
         "</header>" +
         "<div class=\"assess-result-grid\">" + cards + "</div>" +
