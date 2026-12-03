@@ -321,7 +321,7 @@ a.btn-gold:focus-visible, button.btn-gold:focus-visible,
 .hero-copy { max-width: 40rem; }
 .hero .eyebrow { color: var(--eyebrow-on-dark); margin-bottom: 1rem; }
 .hero h1 {
-  color: var(--title-on-dark);
+  color: #fff;
   font-size: clamp(2.4rem, 5.4vw, 4.15rem);
   letter-spacing: -0.035em;
   line-height: 1.02;
@@ -1992,3 +1992,7 @@ section p svg {
   .assess-wrap { max-width: none; }
   a { color: inherit !important; text-decoration: none !important; }
 }
+
+/* Home: How It Works header colors swapped (gold eyebrow, white title) */
+.how-it-works .section-head .eyebrow { color: var(--gold); }
+.how-it-works .section-head .section-title { color: #fff; }
