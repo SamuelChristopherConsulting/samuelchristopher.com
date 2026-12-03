@@ -2003,3 +2003,5 @@ section p svg {
 .check-title { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.6rem; }
 .check-title .icon-badge { margin: 0; flex-shrink: 0; }
 .check-title h3 { margin: 0; }
+.program-head .program-num { color: var(--gold); }
+.program-head h3 { color: #fff; }
