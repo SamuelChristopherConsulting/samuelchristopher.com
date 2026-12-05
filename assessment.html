@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261202r">
+  <link rel="stylesheet" href="css/styles.css?v=20261204b">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -352,7 +352,7 @@
           <div class="assess-step" data-step="4" hidden>
             <h2 class="assess-step-title">What is the estimated budget and project stage?</h2>
             <div class="form-field form-field-full">
-              <label for="assess-budget">Estimated budget range <span class="req">*</span></label>
+              <label class="assess-q-label" for="assess-budget">Estimated budget range <span class="req">*</span></label>
               <select id="assess-budget" name="budget">
                 <option value="">Select a range</option>
                 <option value="under_50k">Under $50,000</option>
@@ -385,7 +385,6 @@
               <legend>Are matching funds available? <span class="req">*</span></legend>
               <div class="assess-options" role="radiogroup">
                 <label class="assess-choice"><input type="radio" name="match" value="yes"><span>Yes</span></label>
-                <label class="assess-choice"><input type="radio" name="match" value="some"><span>Some</span></label>
                 <label class="assess-choice"><input type="radio" name="match" value="no"><span>No</span></label>
                 <label class="assess-choice"><input type="radio" name="match" value="not_sure"><span>Not sure</span></label>
               </div>
@@ -394,19 +393,8 @@
               <legend>Is there an established budget? <span class="req">*</span></legend>
               <div class="assess-options" role="radiogroup">
                 <label class="assess-choice"><input type="radio" name="budget_ready" value="yes"><span>Yes</span></label>
-                <label class="assess-choice"><input type="radio" name="budget_ready" value="developing"><span>In development</span></label>
                 <label class="assess-choice"><input type="radio" name="budget_ready" value="no"><span>No</span></label>
                 <label class="assess-choice"><input type="radio" name="budget_ready" value="not_sure"><span>Not sure</span></label>
-              </div>
-            </fieldset>
-            <fieldset class="assess-fieldset">
-              <legend>Other resources (optional — select any that apply)</legend>
-              <div class="assess-options assess-options--multi">
-                <label class="assess-choice"><input type="checkbox" name="resources" value="fundraising"><span>Fundraising or donations</span></label>
-                <label class="assess-choice"><input type="checkbox" name="resources" value="reserves"><span>Reserves or savings</span></label>
-                <label class="assess-choice"><input type="checkbox" name="resources" value="loans"><span>Capacity to take on a loan</span></label>
-                <label class="assess-choice"><input type="checkbox" name="resources" value="other_funding"><span>Other committed funding</span></label>
-                <label class="assess-choice"><input type="checkbox" name="resources" value="none"><span>None of these / not sure</span></label>
               </div>
             </fieldset>
             <div class="assess-optional-group">
@@ -539,7 +527,7 @@
       <p class="footer-legal-link"><a href="privacy.html">Privacy Policy</a></p>
     </div>
   </footer>
-  <script src="js/main.js?v=20261202r"></script>
-  <script src="js/assessment.js?v=20261202r"></script>
+  <script src="js/main.js?v=20261204b"></script>
+  <script src="js/assessment.js?v=20261204b"></script>
 </body>
 </html>
