@@ -2135,3 +2135,23 @@ section p svg {
   .opp-links a[href]::after, .opp-c a[href]::after { content: " (" attr(href) ")"; font-weight: 400; font-size: 0.75rem; word-break: break-all; }
   .opp-link { border: 0 !important; padding: 0 !important; }
 }
+
+/* w6c: "Show N more" toggles on long result lists */
+.opp-overflow { margin-top: 0; }
+.opp-list.opp-overflow { margin-top: 1rem; }
+.opp-c-list.opp-overflow { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.opp-c-list:has(+ .opp-c-list.opp-overflow:not([hidden])) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.opp-c-list.opp-overflow .opp-c:first-child { border-top: 1px solid var(--line); }
+.opp-toggle {
+  display: inline-block; margin-top: 0.75rem; padding: 0.55rem 1rem;
+  background: transparent; border: 1px solid var(--navy, #1b2a3a); border-radius: 6px;
+  color: var(--navy, #1b2a3a); font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer;
+}
+.opp-toggle:hover { background: rgba(27, 42, 58, 0.06); }
+.opp-toggle:focus-visible { outline: 3px solid var(--gold, #c8902e); outline-offset: 2px; }
+@media (max-width: 600px) { .opp-toggle { width: 100%; } }
+@media print {
+  .opp-overflow[hidden] { display: block !important; }
+  .opp-list.opp-overflow[hidden] { display: grid !important; }
+  .opp-toggle { display: none !important; }
+}

@@ -1690,6 +1690,35 @@
     );
   }
 
+  // Shows the first entries and tucks the rest behind a "Show N more" button.
+  // Lists at or under the limit render in full with no button.
+  var SHOW_FIRST = 5;
+  function cappedList(key, list, fn, tag, cls, limit) {
+    if (list.length <= limit) return "<" + tag + " class=\"" + cls + "\">" + list.map(fn).join("") + "</" + tag + ">";
+    var rest = list.length - SHOW_FIRST;
+    var id = "opp-more-" + key;
+    return (
+      "<" + tag + " class=\"" + cls + "\">" + list.slice(0, SHOW_FIRST).map(fn).join("") + "</" + tag + ">" +
+      "<" + tag + " class=\"" + cls + " opp-overflow\" id=\"" + id + "\" hidden>" + list.slice(SHOW_FIRST).map(fn).join("") + "</" + tag + ">" +
+      "<button type=\"button\" class=\"opp-toggle no-print\" aria-expanded=\"false\" aria-controls=\"" + id + "\" data-more=\"Show " + rest + " more\">Show " + rest + " more</button>"
+    );
+  }
+  function wireToggles() {
+    $all(".opp-toggle", results).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var panel = document.getElementById(btn.getAttribute("aria-controls"));
+        if (!panel) return;
+        var open = btn.getAttribute("aria-expanded") === "true";
+        setToggle(btn, panel, !open);
+      });
+    });
+  }
+  function setToggle(btn, panel, open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "Show fewer" : btn.getAttribute("data-more");
+  }
+
   function adviceHtml(a, model) {
     var items = model.advice.messages.slice();
     if (!items.length) return "";
@@ -1719,6 +1748,11 @@
     var date = new Date().toLocaleDateString("en-US", { timeZone: "America/Denver", year: "numeric", month: "long", day: "numeric" });
     var groups = { A: [], B: [], C: [] };
     model.entries.forEach(function (e) { groups[sectionOf(e)].push(e); });
+    // In section C, paths a partner could open come first, then "unlikely", then hard no's.
+    var cOrder = function (e) { return (e.partner ? 0 : 2) + (e.fit === "none" ? 1 : 0); };
+    groups.C = groups.C.map(function (e, i) { return { e: e, i: i }; })
+      .sort(function (x, y) { return (cOrder(x.e) - cOrder(y.e)) || (x.i - y.i); })
+      .map(function (x) { return x.e; });
 
     var glanceRows = [
       ["Organization", ORG_LABELS[a.org] || a.org],
@@ -1756,20 +1790,20 @@
       "<section class=\"opp-section opp-section--A\" aria-labelledby=\"opp-a-title\">" +
         "<h3 id=\"opp-a-title\">Best funding opportunities</h3>" +
         "<p class=\"opp-section-sub\">These line up best with your answers.</p>" +
-        (groups.A.length ? "<div class=\"opp-list\">" + groups.A.map(fullEntryHtml).join("") + "</div>" : limitedHtml(a)) +
+        (groups.A.length ? cappedList("a", groups.A, fullEntryHtml, "div", "opp-list", 6) : limitedHtml(a)) +
       "</section>";
     var secB = groups.B.length
       ? "<section class=\"opp-section opp-section--B\" aria-labelledby=\"opp-b-title\">" +
           "<h3 id=\"opp-b-title\">Other opportunities to investigate</h3>" +
           "<p class=\"opp-section-sub\">These could work under certain conditions or through a partner.</p>" +
-          "<div class=\"opp-list\">" + groups.B.map(fullEntryHtml).join("") + "</div>" +
+          cappedList("b", groups.B, fullEntryHtml, "div", "opp-list", 6) +
         "</section>"
       : "";
     var secC = groups.C.length
       ? "<section class=\"opp-section opp-section--C\" aria-labelledby=\"opp-c-title\">" +
           "<h3 id=\"opp-c-title\">Funding paths unlikely to apply</h3>" +
           "<p class=\"opp-section-sub\">Based on your answers, these don’t look like a direct fit. “Doesn’t qualify” is not a formal eligibility decision, and where a partner could change the picture, I say so.</p>" +
-          "<ul class=\"opp-c-list\">" + groups.C.map(compactEntryHtml).join("") + "</ul>" +
+          cappedList("c", groups.C, compactEntryHtml, "ul", "opp-c-list", 5) +
         "</section>"
       : "";
 
@@ -1806,6 +1840,7 @@
     var title = document.getElementById("assess-results-title");
     if (title) title.focus();
 
+    wireToggles();
     var printBtn = document.getElementById("assess-print");
     if (printBtn) {
       printBtn.addEventListener("click", function () { openDetailsForPrint(); window.print(); });
@@ -1828,6 +1863,10 @@
   // Printed or saved copies show everything, including the expandable details.
   function openDetailsForPrint() {
     $all("details", results).forEach(function (d) { d.setAttribute("open", ""); });
+    $all(".opp-toggle", results).forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      if (panel) setToggle(btn, panel, true);
+    });
   }
   if (window.addEventListener) window.addEventListener("beforeprint", openDetailsForPrint);
 
